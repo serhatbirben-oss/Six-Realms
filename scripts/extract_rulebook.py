@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import re
 import shutil
@@ -11,6 +12,8 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
+import pymupdf
+from PIL import Image
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,6 +89,16 @@ def read_pages(path: Path) -> list[list[str]]:
         lines = [line for line in lines if line]
         pages.append([line for line in lines if not re.fullmatch(r'\d{1,3}', line)])
     return pages
+
+
+def create_cover_images() -> None:
+    covers = ROOT / 'public' / 'covers'
+    covers.mkdir(parents=True, exist_ok=True)
+    for lang, config in LANGUAGES.items():
+        with pymupdf.open(SOURCES / config['file']) as pdf:
+            pixmap = pdf[0].get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
+            image = Image.open(io.BytesIO(pixmap.tobytes('png'))).convert('RGB')
+            image.save(covers / f'rulebook_{lang}.jpg', 'JPEG', quality=88, optimize=True, progressive=True)
 
 
 def is_heading(line: str) -> bool:
@@ -288,6 +301,7 @@ def main() -> None:
     downloads.mkdir(parents=True, exist_ok=True)
     for lang, config in LANGUAGES.items():
         shutil.copyfile(SOURCES / config['file'], downloads / f'rulebook_{lang}.pdf')
+    create_cover_images()
 
     for lang, config in LANGUAGES.items():
         locale_dir = DOCS / lang

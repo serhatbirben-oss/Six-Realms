@@ -2,6 +2,18 @@
   --sl-content-width: 52rem;
   --sl-text-h1: 2.35rem;
   --sl-text-h2: 1.55rem;
+  --sl-color-accent-low: hsl(354, 68%, 94%);
+  --sl-color-accent: hsl(354, 61%, 43%);
+  --sl-color-accent-high: hsl(354, 57%, 30%);
+  --sl-color-text-accent: hsl(354, 61%, 43%);
+  --sl-color-bg-accent: hsl(354, 61%, 43%);
+}
+
+[data-theme='dark'] {
+  --sl-color-accent-low: hsl(354, 38%, 22%);
+  --sl-color-accent: hsl(354, 65%, 64%);
+  --sl-color-accent-high: hsl(354, 75%, 82%);
+  --sl-color-text-accent: hsl(354, 70%, 75%);
 }
 
 .sl-markdown-content h2 {
@@ -10,11 +22,7 @@
   border-bottom: 1px solid var(--sl-color-hairline);
 }
 
-.sl-markdown-content table {
-  width: 100%;
-}
+.sl-markdown-content table { width: 100%; }
 
 .sl-markdown-content th,
-.sl-markdown-content td {
-  padding: .7rem .8rem;
-}
+.sl-markdown-content td { padding: .7rem .8rem; }

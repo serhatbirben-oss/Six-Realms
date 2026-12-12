@@ -14,6 +14,7 @@ Astro + Starlight ile hazırlanmış, İngilizce/Türkçe, aranabilir ve mobil u
 ├── src/pages/index.astro          # Dil seçimi giriş sayfası
 ├── src/styles/custom.css          # Sade okunabilirlik ayarları
 ├── public/version.json            # Üretilen sürüm ve tarih bilgisi
+├── public/covers/                  # Kaynak PDF’lerden üretilen kapak görselleri
 ├── public/downloads/               # Build sırasında kopyalanan PDF indirmeleri
 ├── astro.config.mjs
 └── package.json

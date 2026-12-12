@@ -1,6 +1,7 @@
 node_modules/
 dist/
 public/downloads/
+public/covers/
 .astro/
 .venv/
 __pycache__/
