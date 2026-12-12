@@ -1,8 +1,24 @@
 ---
 const base = import.meta.env.BASE_URL;
-const languages = [
-  { code: 'en', label: 'English', sublabel: 'English edition', note: 'Open the English rulebook' },
-  { code: 'tr', label: 'Türkçe', sublabel: 'Türkçe baskı', note: 'Türkçe kural kitabını aç' },
+const editions = [
+  {
+    code: 'en',
+    title: 'Six Realms Rulebook',
+    label: 'ENGLISH EDITION',
+    description: 'The complete English edition, ready to read online or keep as a PDF.',
+    coverAlt: 'Six Realms Rulebook cover',
+    openLabel: 'Read online',
+    downloadLabel: 'Download PDF',
+  },
+  {
+    code: 'tr',
+    title: 'Six Realms Kural Kitabı',
+    label: 'TÜRKÇE BASKI',
+    description: 'Türkçe baskının tamamını tarayıcıda okuyun veya PDF olarak indirin.',
+    coverAlt: 'Six Realms Kural Kitabı kapağı',
+    openLabel: 'Çevrimiçi oku',
+    downloadLabel: 'PDF’yi indir',
+  },
 ];
 ---
 <!doctype html>
@@ -11,43 +27,56 @@ const languages = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#141414" />
-    <meta name="description" content="Choose English or Turkish to open the Six Realms rulebook PDF." />
+    <meta name="description" content="Choose English or Turkish and discover the Six Realms tabletop role-playing game rulebooks." />
     <link rel="icon" href="/Six-Realms/favicon.svg" type="image/svg+xml" />
-    <title>Six Realms — Rulebooks</title>
+    <title>Six Realms — Official Rulebooks</title>
     <script is:inline src="/Six-Realms/language-preference.js"></script>
     <style>
-      :root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #222; background: #f3f2f0; font-synthesis: none; }
+      :root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #222; background: #f1f0ee; font-synthesis: none; scroll-behavior: smooth; }
       * { box-sizing: border-box; }
-      body { min-height: 100vh; margin: 0; background: #f3f2f0; }
+      body { min-height: 100vh; margin: 0; background: #f1f0ee; }
       .shell { width: min(100% - 48px, 1160px); margin: 0 auto; }
-      .masthead { height: 76px; color: #fff; background: #151515; border-bottom: 4px solid #a92730; }
-      .topbar { display: flex; height: 100%; align-items: center; justify-content: space-between; }
-      .brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; font-size: .88rem; font-weight: 800; letter-spacing: .18em; text-decoration: none; }
+      .masthead { position: sticky; z-index: 10; top: 0; height: 76px; color: #fff; background: #151515; border-bottom: 4px solid #a92730; }
+      .topbar { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 24px; }
+      .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 12px; color: #fff; font-size: .88rem; font-weight: 800; letter-spacing: .18em; text-decoration: none; }
       .mark { width: 13px; height: 13px; transform: rotate(45deg); border: 1px solid #d8a2a2; background: #a92730; }
-      .header-note { color: #e0d2d0; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-decoration: none; }
-      .header-note:hover, .header-note:focus-visible { color: #fff; text-decoration: underline; text-decoration-color: #d74b54; text-underline-offset: 5px; }
-      main { padding: 0 0 72px; }
-      .hero { display: grid; min-height: min(760px, calc(100vh - 140px)); grid-template-columns: minmax(260px, .84fr) minmax(0, 1.16fr); align-content: center; align-items: center; gap: clamp(36px, 6vw, 82px); padding-block: 60px; }
-      .hero-art { display: flex; min-height: 520px; align-items: center; justify-content: center; margin: 0; }
-      .hero-art img { display: block; width: min(100%, 430px); max-height: 620px; object-fit: contain; mix-blend-mode: multiply; }
-      .hero-content { width: 100%; max-width: 650px; }
+      .main-nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 38px); }
+      .main-nav a { color: #e3dfdc; font-size: .82rem; text-decoration: none; transition: color .15s ease; }
+      .main-nav a:hover, .main-nav a:focus-visible { color: #fff; text-decoration: underline; text-decoration-color: #d74b54; text-underline-offset: 6px; }
+      .hero { display: grid; min-height: min(760px, calc(100svh - 76px)); grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); align-content: center; align-items: center; gap: clamp(34px, 6vw, 80px); padding-block: 52px 62px; }
+      .hero-art { display: flex; min-height: 480px; align-items: center; justify-content: center; margin: 0; }
+      .hero-art img { display: block; width: min(100%, 440px); max-height: 610px; object-fit: contain; mix-blend-mode: multiply; }
+      .hero-copy { max-width: 650px; }
       .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; color: #9f242c; font-size: .72rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
-      .eyebrow::before { width: 30px; height: 2px; background: #a92730; content: ""; }
-      h1 { max-width: 600px; margin: 0; color: #181716; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.1rem, 6.4vw, 5.8rem); font-weight: 500; letter-spacing: -.055em; line-height: .99; }
-      .intro { max-width: 500px; margin: 24px 0 0; color: #66615c; font-size: 1.06rem; line-height: 1.75; }
-      .language-panel { position: relative; padding: clamp(24px, 4vw, 42px); border: 1px solid #e0ddda; background: #fff; box-shadow: 0 22px 70px rgb(34 29 25 / 7%); }
-      .panel-heading { margin: 0 0 20px; color: #77716c; font-size: .73rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-      .choices { display: grid; gap: 12px; }
-      .choice { display: flex; min-height: 98px; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 20px; border: 1px solid #e7e4e1; color: #211f1d; background: #fff; text-decoration: none; transition: .18s ease; }
-      .choice:hover, .choice:focus-visible, .choice[aria-current='true'] { border-color: #a92730; box-shadow: inset 3px 0 #a92730; outline: none; }
-      .choice strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-weight: 600; }
-      .choice small { display: block; margin-top: 5px; color: #77716c; font-size: .82rem; }
-      .choice-note { color: #a92730; font-size: .8rem; font-weight: 700; }
-      .choice-arrow { color: #a92730; font-size: 1.2rem; }
-      .fineprint { margin: 18px 0 0; color: #8a847f; font-size: .75rem; line-height: 1.5; }
+      .eyebrow::before { width: 30px; height: 2px; flex: 0 0 auto; background: #a92730; content: ""; }
+      h1 { max-width: 650px; margin: 0; color: #181716; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.2rem, 6vw, 5.6rem); font-weight: 500; letter-spacing: -.055em; line-height: .99; }
+      .intro { max-width: 550px; margin: 23px 0 0; color: #55504c; font-size: 1.04rem; line-height: 1.75; }
+      .intro-tr { margin-top: 7px; color: #746d67; font-size: .91rem; }
+      .edition-prompt { margin: 28px 0 13px; color: #5e5852; font-size: .76rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 20px; border: 1px solid #c9c4bf; border-radius: 2px; color: #292522; background: #fff; font-size: .86rem; font-weight: 700; text-decoration: none; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+      .button:hover, .button:focus-visible { border-color: #a92730; color: #a92730; }
+      .button-primary { border-color: #a92730; color: #fff; background: #a92730; }
+      .button-primary:hover, .button-primary:focus-visible { border-color: #851f26; color: #fff; background: #851f26; }
+      .scroll-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 24px; color: #7d252b; font-size: .84rem; font-weight: 700; text-decoration: none; }
+      .scroll-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+      .rulebooks-section { padding: 78px 0 86px; background: #fff; scroll-margin-top: 76px; }
+      .section-heading { max-width: 720px; margin: 0 auto 40px; text-align: center; }
+      .section-heading .eyebrow { justify-content: center; }
+      .section-heading h2, .community h2 { margin: 0; color: #181716; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 4.2vw, 3.7rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.05; }
+      .section-heading > p:last-child { max-width: 620px; margin: 14px auto 0; color: #69635e; font-size: .95rem; line-height: 1.7; }
+      .edition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+      .edition-card { display: grid; grid-template-columns: minmax(125px, 170px) minmax(0, 1fr); align-items: center; gap: 22px; min-width: 0; padding: 22px; border: 1px solid #e5e1dd; background: #fbfaf9; }
+      .edition-cover { display: block; padding: 8px; background: #fff; box-shadow: 0 8px 22px rgb(32 27 22 / 12%); }
+      .edition-cover img { display: block; width: 100%; height: auto; }
+      .edition-label { margin: 0 0 10px; color: #a92730; font-size: .68rem; font-weight: 800; letter-spacing: .15em; }
+      .edition-card h3 { margin: 0; color: #211f1d; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.35rem, 2.3vw, 1.8rem); font-weight: 600; line-height: 1.12; }
+      .edition-description { margin: 12px 0 18px; color: #706963; font-size: .82rem; line-height: 1.55; }
+      .edition-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .edition-actions .button { min-height: 40px; padding: 9px 12px; font-size: .74rem; }
+      .community-section { padding: 78px 0; background: #f1f0ee; scroll-margin-top: 76px; }
       .community { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(28px, 7vw, 92px); padding: 42px clamp(24px, 5vw, 62px); border: 1px solid #e0ddda; background: #fff; }
       .community .eyebrow { margin-bottom: 15px; }
-      .community h2 { max-width: 600px; margin: 0; color: #181716; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.05; }
       .community-copy > p:last-child { max-width: 520px; margin: 15px 0 0; color: #68625d; font-size: .96rem; line-height: 1.7; }
       .community-qr { width: 188px; margin: 0; padding: 0; background: #fff; }
       .community-qr img { display: block; width: 100%; height: auto; }
@@ -57,8 +86,40 @@ const languages = [
       .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
       .credits-link { color: #7d252b; font-weight: 700; text-decoration: none; }
       .credits-link:hover, .credits-link:focus-visible { color: #a92730; text-decoration: underline; text-underline-offset: 3px; }
-      @media (max-width: 760px) { .shell { width: min(100% - 36px, 560px); } .hero { min-height: auto; grid-template-columns: 1fr; gap: 26px; padding: 34px 0 50px; } .hero-art { min-height: 0; } .hero-art img { width: min(78%, 280px); max-height: 330px; } .hero-copy { text-align: center; } .hero-copy .eyebrow { justify-content: center; } .community { grid-template-columns: 1fr; gap: 24px; padding: 28px; } .community-qr { width: 164px; } h1 { max-width: 560px; margin-inline: auto; font-size: clamp(3.1rem, 12vw, 4.8rem); } .language-panel { padding: 24px; } }
-      @media (max-width: 420px) { .shell { width: min(100% - 28px, 380px); } .masthead { height: 66px; } .header-note { font-size: .7rem; } .choice { min-height: 88px; padding: 15px; } .choice-note { display: none; } .footer-inner { flex-direction: column; gap: 6px; } }
+      @media (max-width: 900px) { .edition-grid { grid-template-columns: 1fr; } .edition-card { grid-template-columns: 155px 1fr; } }
+      @media (max-width: 700px) {
+        .shell { width: min(100% - 36px, 560px); }
+        .masthead { height: 68px; }
+        .topbar { gap: 12px; }
+        .brand { font-size: .76rem; }
+        .main-nav { gap: 14px; }
+        .main-nav a { font-size: .72rem; }
+        .hero { min-height: auto; grid-template-columns: 1fr; gap: 22px; padding: 28px 0 54px; }
+        .hero-art { min-height: 0; }
+        .hero-art img { width: min(78%, 290px); max-height: 350px; }
+        .hero-copy { margin-inline: auto; text-align: center; }
+        .hero-copy .eyebrow { justify-content: center; }
+        h1 { margin-inline: auto; font-size: clamp(3rem, 11vw, 4.8rem); }
+        .intro { margin-inline: auto; }
+        .hero-actions { justify-content: center; }
+        .scroll-link { justify-content: center; }
+        .rulebooks-section, .community-section { padding: 58px 0; }
+        .section-heading { margin-bottom: 28px; }
+        .community { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+        .community-qr { width: 164px; }
+      }
+      @media (max-width: 420px) {
+        .shell { width: min(100% - 28px, 380px); }
+        .masthead { height: 64px; }
+        .main-nav { gap: 10px; }
+        .main-nav a { font-size: .67rem; }
+        .edition-card { grid-template-columns: 94px minmax(0, 1fr); gap: 14px; padding: 14px; }
+        .edition-cover { padding: 5px; }
+        .edition-actions { display: grid; grid-template-columns: 1fr; }
+        .edition-actions .button { min-height: 38px; }
+        .community { padding: 23px; }
+        .footer-inner { flex-direction: column; gap: 7px; }
+      }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     </style>
   </head>
@@ -66,48 +127,79 @@ const languages = [
     <header class="masthead">
       <div class="shell topbar">
         <a class="brand" href={`${base}/`}><span class="mark" aria-hidden="true"></span><span>SIX REALMS</span></a>
-        <a class="header-note" href={`${base}/credits/`}>KÜNYE &amp; EKİP</a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#editions">Rulebooks</a>
+          <a href="#community">Community</a>
+          <a href={`${base}/credits/`}>Künye</a>
+        </nav>
       </div>
     </header>
     <main>
-      <section class="shell hero" aria-labelledby="choose-title">
+      <section class="shell hero" aria-labelledby="welcome-title">
         <figure class="hero-art">
-          <img src={`${base}/images/hero-sorcerer.jpg`} alt="A hooded mage-knight holding a rune-carved staff, drawn in black ink." width="896" height="1200" fetchpriority="high" />
+          <img src={`${base}/images/hero-knight.jpg`} alt="A battle-worn, skull-masked knight with a war hammer, illustrated in ink." width="896" height="1200" fetchpriority="high" />
         </figure>
-        <div class="hero-content">
-          <div class="hero-copy">
-            <p class="eyebrow">Tabletop role-playing game</p>
-            <h1 id="choose-title">Welcome to Six Realms.</h1>
-            <p class="intro">A world of six realms, old powers and perilous adventures. Choose your language to view the official rulebook cover, open the PDF in your browser, or download a copy.</p>
+        <div class="hero-copy">
+          <p class="eyebrow">SIX REALMS · TABLETOP ROLE-PLAYING GAME</p>
+          <h1 id="welcome-title">Enter the Six Realms.</h1>
+          <p class="intro">A dark-fantasy world of ancient powers, hard choices, and adventures made together. Start with the official rulebook—choose the edition that feels right for you.</p>
+          <p class="intro intro-tr">Kadim güçlerin, zor seçimlerin ve birlikte yaşanan maceraların dünyasına adım at. Sana uygun baskıyı seçerek başlayabilirsin.</p>
+          <p class="edition-prompt">Choose your edition · Dilini seç</p>
+          <div class="hero-actions">
+            <a class="button button-primary" data-language="en" href={`${base}/en/`}>English Edition</a>
+            <a class="button" data-language="tr" href={`${base}/tr/`}>Türkçe Baskı</a>
           </div>
-          <div class="language-panel">
-            <p class="panel-heading">Choose your edition · Dilini seç</p>
-            <nav class="choices" aria-label="Choose rulebook language">
-              {languages.map(({ code, label, sublabel, note }) => (
-                <a class="choice" data-language={code} href={`${base}/${code}/`}>
-                  <span><strong>{label}</strong><small>{sublabel}</small></span>
-                  <span class="choice-note">{note}</span>
-                  <span class="choice-arrow" aria-hidden="true">→</span>
-                </a>
-              ))}
-            </nav>
-            <p class="fineprint">The complete book is available in PDF format. · Kitabın tamamı PDF biçimindedir.</p>
+          <a class="scroll-link" href="#editions">Discover the rulebooks <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section class="rulebooks-section" id="editions" aria-labelledby="editions-title">
+        <div class="shell">
+          <header class="section-heading">
+            <p class="eyebrow">THE BOOKS · KİTAPLAR</p>
+            <h2 id="editions-title">Choose a rulebook.</h2>
+            <p>The complete book is in its PDF edition: open it in your browser or download it to read later.<br />Kitabın tamamı PDF olarak sunulur; tarayıcıda açabilir veya daha sonra okumak için indirebilirsiniz.</p>
+          </header>
+          <div class="edition-grid">
+            {editions.map((edition) => {
+              const pdfUrl = `${base}/downloads/rulebook_${edition.code}.pdf`;
+              const coverUrl = `${base}/covers/rulebook_${edition.code}.jpg`;
+              return (
+                <article class="edition-card">
+                  <a class="edition-cover" href={pdfUrl} target="_blank" rel="noreferrer" aria-label={edition.openLabel}>
+                    <img src={coverUrl} alt={edition.coverAlt} loading="lazy" />
+                  </a>
+                  <div class="edition-copy">
+                    <p class="edition-label">{edition.label}</p>
+                    <h3>{edition.title}</h3>
+                    <p class="edition-description">{edition.description}</p>
+                    <div class="edition-actions">
+                      <a class="button button-primary" href={pdfUrl} target="_blank" rel="noreferrer">{edition.openLabel}</a>
+                      <a class="button" href={pdfUrl} download>{edition.downloadLabel}</a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
-      <section class="shell community" aria-labelledby="community-title">
-        <div class="community-copy">
-          <p class="eyebrow">COMMUNITY · TOPLULUK</p>
-          <h2 id="community-title">Join us.<br />Bize katılın.</h2>
-          <p>Scan the QR code with your phone to join the Six Realms WhatsApp announcements group.<br />Six Realms WhatsApp duyuru topluluğuna katılmak için QR kodu telefonunuzla tarayın.</p>
+
+      <section class="community-section" id="community" aria-labelledby="community-title">
+        <div class="shell community">
+          <div class="community-copy">
+            <p class="eyebrow">COMMUNITY · TOPLULUK</p>
+            <h2 id="community-title">Join us.<br />Bize katılın.</h2>
+            <p>Scan the QR code with your phone to join the Six Realms WhatsApp announcements group.<br />Six Realms WhatsApp duyuru topluluğuna katılmak için QR kodu telefonunuzla tarayın.</p>
+          </div>
+          <figure class="community-qr">
+            <img src={`${base}/images/community-qr.png`} alt="Six Realms WhatsApp topluluğuna katılma QR kodu" width="394" height="394" loading="lazy" />
+            <figcaption class="community-note">WhatsApp · Six Realms Duyurular</figcaption>
+          </figure>
         </div>
-        <figure class="community-qr">
-          <img src={`${base}/images/community-qr.png`} alt="Six Realms WhatsApp topluluğuna katılma QR kodu" width="460" height="460" loading="lazy" />
-          <figcaption class="community-note">WhatsApp · Six Realms Duyurular</figcaption>
-        </figure>
       </section>
     </main>
     <div class="bottom-rule" aria-hidden="true"></div>
-    <footer><div class="shell footer-inner"><span>© 2026 DM C.K.B. · Six Realms</span><a class="credits-link" href={`${base}/credits/`}>Destekçiler ve test oyuncuları · Credits</a><span>English · Türkçe</span></div></footer>
+    <footer><div class="shell footer-inner"><span>© 2026 DM C.K.B. · Six Realms</span><a class="credits-link" href={`${base}/credits/`}>Supporters &amp; playtesters · Destekçiler</a><span>English · Türkçe</span></div></footer>
   </body>
 </html>
