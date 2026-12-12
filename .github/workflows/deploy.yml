@@ -64,14 +64,14 @@ jobs:
           else
             python scripts/extract_rulebook.py
           fi
-      - name: Save generated Markdown and release metadata
+      - name: Save release metadata
         if: github.event_name != 'pull_request'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/covers public/downloads public/version.json
+          git add public/version.json
           if ! git diff --cached --quiet; then
-            git commit -m 'Update generated rulebook PDFs and covers'
+            git commit -m 'Update rulebook release metadata'
             git push origin HEAD:${GITHUB_REF_NAME}
           fi
       - name: Build Astro site

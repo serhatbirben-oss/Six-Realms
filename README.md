@@ -35,6 +35,6 @@ npm run dev
 
 ## Updating the books
 
-Replace either source PDF in `sources/` while keeping its filename (`rulebook_en.pdf` or `rulebook_tr.pdf`), then commit and push. GitHub Actions regenerates the public PDF copies and cover images and deploys the site. It never publishes the extracted book text. For an intentional release version bump, run the workflow manually with `force_release`, or run `python scripts/extract_rulebook.py --force-bump` locally.
+Replace either source PDF in `sources/` while keeping its filename (`rulebook_en.pdf` or `rulebook_tr.pdf`), then commit and push. GitHub Actions regenerates the PDF copies and cover images for deployment and saves release metadata. Generated book text is never published; the web build contains only the language chooser and two PDF landing pages. For an intentional release version bump, run the workflow manually with `force_release`, or run `python scripts/extract_rulebook.py --force-bump` locally.
 
 GitHub Pages must use **Settings → Pages → Build and deployment → GitHub Actions**. The free site address is the link above.
