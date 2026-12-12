@@ -51,6 +51,8 @@ const languages = [
       .bottom-rule { height: 5px; background: linear-gradient(90deg, #a92730 0 14%, #171717 14% 100%); }
       footer { padding: 20px 0; color: #78716b; font-size: .74rem; }
       .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+      .credits-link { color: #7d252b; font-weight: 700; text-decoration: none; }
+      .credits-link:hover, .credits-link:focus-visible { color: #a92730; text-decoration: underline; text-underline-offset: 3px; }
       @media (max-width: 760px) { .shell { width: min(100% - 36px, 560px); } .hero { min-height: auto; grid-template-columns: 1fr; gap: 32px; padding: 58px 0 50px; } .community { grid-template-columns: 1fr; gap: 24px; padding: 28px; } .community-qr { width: 164px; } h1 { max-width: 560px; font-size: clamp(3.4rem, 13vw, 5rem); } .language-panel { padding: 24px; } }
       @media (max-width: 420px) { .shell { width: min(100% - 28px, 380px); } .masthead { height: 66px; } .header-note { font-size: .7rem; } .choice { min-height: 88px; padding: 15px; } .choice-note { display: none; } .footer-inner { flex-direction: column; gap: 6px; } }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
@@ -97,6 +99,6 @@ const languages = [
       </section>
     </main>
     <div class="bottom-rule" aria-hidden="true"></div>
-    <footer><div class="shell footer-inner"><span>© 2026 DM C.K.B. · Six Realms</span><span>English · Türkçe</span></div></footer>
+    <footer><div class="shell footer-inner"><span>© 2026 DM C.K.B. · Six Realms</span><a class="credits-link" href={`${base}/credits/`}>Destekçiler ve test oyuncuları · Credits</a><span>English · Türkçe</span></div></footer>
   </body>
 </html>

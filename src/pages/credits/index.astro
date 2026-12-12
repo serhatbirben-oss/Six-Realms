@@ -1,0 +1,103 @@
+---
+const base = import.meta.env.BASE_URL;
+const supporters = [
+  'Ertuğrul Birben',
+  'Fatma Zehra Birben',
+  'Ayşe İclal Birben',
+  'Bilal Kayra Yılmaz',
+  'Halil Enes Dede',
+  'Ahmed Hasan Yalman',
+  'Yusuf Reha Bölük',
+  'Emirhan Birben',
+  'Yunus Emre Birben',
+  'Enes Berat Güler',
+  'Yasin Murat Kasımoğlu',
+  'Recep Selim Tosun',
+  'Ensar Akkuşçi',
+  'Ege Kırlıoğlu',
+  'Onur Doğan',
+  'Yusuf Şahin',
+  'Ali İmran Paçal',
+];
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101112" />
+    <meta name="description" content="Six Realms evreninin yazarı, DM'i, test oyuncuları ve destekçileri." />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <title>Künye · Destekçiler ve Test Oyuncuları — Six Realms</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href={`${base}/`}><span class="mark" aria-hidden="true"></span>SIX REALMS</a>
+      <a class="back" href={`${base}/`}>← Ana sayfaya dön</a>
+    </header>
+    <main class="stage" aria-label="Six Realms film sonu jeneriği">
+      <div class="fade fade-top" aria-hidden="true"></div>
+      <div class="fade fade-bottom" aria-hidden="true"></div>
+      <div class="credits-roll">
+        <p class="overline">SIX REALMS · KÜNYE</p>
+        <h1>Ceyhun Kaan Birben</h1>
+        <p class="role">Evren Yazarı <span>·</span> Oyun Tasarımcısı <span>·</span> DM</p>
+        <div class="separator" aria-hidden="true"></div>
+        <p class="overline supporters-heading">TEST OYUNCULARI<br />VE DESTEKÇİLER</p>
+        <div class="names">
+          {supporters.map((name) => <p class="name">{name}</p>)}
+        </div>
+        <p class="thanks">Katkınız ve desteğiniz için teşekkürler.</p>
+        <p class="thanks-en">Thank you for being part of Six Realms.</p>
+        <p class="endmark">SIX REALMS</p>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html), :global(body) { width: 100%; min-height: 100%; margin: 0; background: #101112; }
+  :global(body) { color: #f4f1ec; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow: hidden; }
+  .topbar { position: relative; z-index: 2; display: flex; height: 70px; align-items: center; justify-content: space-between; padding-inline: max(24px, calc((100vw - 1120px) / 2)); border-bottom: 1px solid rgb(255 255 255 / 10%); background: #151515; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; color: #fff; font-size: .82rem; font-weight: 800; letter-spacing: .17em; text-decoration: none; }
+  .mark { width: 12px; height: 12px; transform: rotate(45deg); border: 1px solid #e2b5b6; background: #a92730; }
+  .back { color: #c8c2bd; font-size: .82rem; text-decoration: none; }
+  .back:hover, .back:focus-visible { color: white; }
+  .stage { position: relative; height: calc(100svh - 70px); overflow: hidden; text-align: center; }
+  .credits-roll { position: absolute; top: 0; left: 50%; width: min(90%, 760px); padding: 0 0 10vh; animation: credits-crawl 76s linear both; }
+  .overline { margin: 0 0 24px; color: #d9a1a2; font-size: .76rem; font-weight: 800; letter-spacing: .24em; line-height: 1.7; }
+  h1 { margin: 0; color: #fff; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.5rem, 7vw, 5.4rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.06; }
+  .role { margin: 20px 0 0; color: #d5d0ca; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1rem, 2.6vw, 1.35rem); letter-spacing: .04em; }
+  .role span { color: #a92730; padding-inline: .25em; }
+  .separator { width: 38px; height: 2px; margin: 50px auto 48px; background: #a92730; }
+  .supporters-heading { margin-bottom: 32px; color: #d9a1a2; }
+  .names { display: grid; gap: 22px; }
+  .name { margin: 0; color: #f5f1eb; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.35rem, 3.4vw, 2rem); font-weight: 500; letter-spacing: .02em; }
+  .thanks { margin: 58px 0 8px; color: #d9a1a2; font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; }
+  .thanks-en { margin: 0; color: #aaa39d; font-size: .92rem; }
+  .endmark { margin: 54px 0 0; color: #fff; font-size: .76rem; font-weight: 800; letter-spacing: .3em; }
+  .fade { position: absolute; z-index: 1; right: 0; left: 0; height: 16vh; pointer-events: none; }
+  .fade-top { top: 0; background: linear-gradient(#101112 4%, transparent); }
+  .fade-bottom { bottom: 0; background: linear-gradient(transparent, #101112 96%); }
+  @keyframes credits-crawl {
+    from { transform: translate(-50%, 90vh); }
+    to { transform: translate(-50%, calc(-100% - 90vh)); }
+  }
+  @media (max-width: 520px) {
+    .topbar { height: 62px; padding-inline: 16px; }
+    .brand { font-size: .72rem; }
+    .back { font-size: .73rem; }
+    .stage { height: calc(100svh - 62px); }
+    .credits-roll { width: 92%; animation-duration: 70s; }
+    .role { max-width: 300px; margin-inline: auto; line-height: 1.7; }
+    .separator { margin-block: 38px; }
+    .names { gap: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(body) { overflow: auto; }
+    .stage { height: auto; min-height: calc(100svh - 70px); overflow: visible; padding: 70px 0; }
+    .credits-roll { position: relative; top: auto; left: auto; width: min(90%, 760px); margin: 0 auto; padding: 0; animation: none; transform: none; }
+    .fade { display: none; }
+  }
+</style>
