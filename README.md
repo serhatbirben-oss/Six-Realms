@@ -1,6 +1,6 @@
 # Six Realms Rulebook
 
-Astro + Starlight ile hazırlanmış, İngilizce/Türkçe, aranabilir ve mobil uyumlu kural kitabı. Yayın rotaları `/en/` ve `/tr/`; site statik olarak GitHub Pages üzerinde çalışır.
+Astro + Starlight ile hazırlanmış, İngilizce/Türkçe, aranabilir ve mobil uyumlu kural kitabı. Ücretsiz yayın adresi: https://serhatbirben-oss.github.io/Six-Realms/ — diller `/en/` ve `/tr/` altında; iki PDF de doğrudan indirilebilir.
 
 ## Depo yapısı
 
@@ -13,8 +13,8 @@ Astro + Starlight ile hazırlanmış, İngilizce/Türkçe, aranabilir ve mobil u
 ├── src/content.config.ts          # Starlight içerik koleksiyonu
 ├── src/pages/index.astro          # Dil seçimi giriş sayfası
 ├── src/styles/custom.css          # Sade okunabilirlik ayarları
-├── public/CNAME                   # sixrealms.com
 ├── public/version.json            # Üretilen sürüm ve tarih bilgisi
+├── public/downloads/               # Build sırasında kopyalanan PDF indirmeleri
 ├── astro.config.mjs
 └── package.json
 ```
@@ -50,9 +50,11 @@ Elle çalıştırma: **Actions → Build and deploy rulebook → Run workflow**.
 
 PDF sayfaları metin tabanlıysa başlıklar, paragraflar ve dayanıklılık tablosu çıkarılır. Taranmış PDF/OCR gerekirse kaynak PDF önce metin tanımalı olmalıdır. İlk yayından önce İngilizce/Türkçe metni kaynak PDF ile karşılaştırın; PDF’te bulunmayan WhatsApp QR görseli aktarılmaz.
 
-## GitHub Pages + SixRealms.com
+## İsteğe bağlı: kendi alan adın
 
-1. Domain kayıt kuruluşunda DNS kayıtlarını ekleyin:
+`SixRealms.com` gibi bir alan adın varsa ve DNS yönetimine erişebiliyorsan, özel alan adı bağlayabilirsin. Alan adı/DNS erişimi yoksa ücretsiz GitHub Pages adresini kullan; başka bir ayar gerekmiyor.
+
+1. DNS yönetim panelinde kayıtları ekle:
 
    | Tür | Host | Değer |
    | --- | --- | --- |
@@ -63,8 +65,7 @@ PDF sayfaları metin tabanlıysa başlıklar, paragraflar ve dayanıklılık tab
    | CNAME | `www` | `serhatbirben-oss.github.io` |
 
    İsteğe bağlı IPv6 `AAAA` kayıtları: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
-2. Depoda `public/CNAME` içeriğinin `sixrealms.com` olduğundan emin olun.
-3. Depo **Settings → Pages → Custom domain** alanına `sixrealms.com` yazıp kaydedin. DNS doğrulaması tamamlanınca **Enforce HTTPS** seçeneğini açın.
-4. DNS yayılımından sonra `https://sixrealms.com/en/` ve `https://sixrealms.com/tr/` adreslerini doğrulayın.
+2. Depo **Settings → Pages → Custom domain** alanına `sixrealms.com` yazıp kaydedin. Bu dalın build ayarı özel alan adı için yapılandırılmalıdır (`astro.config.mjs` içindeki `site`/`base`). DNS doğrulaması tamamlanınca **Enforce HTTPS** seçeneğini açın.
+3. DNS yayılımından sonra `https://sixrealms.com/en/` ve `https://sixrealms.com/tr/` adreslerini doğrulayın.
 
 DNS değişiklikleri birkaç saat, bazı durumlarda 24–48 saat sürebilir.

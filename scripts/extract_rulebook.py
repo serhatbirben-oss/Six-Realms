@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -283,6 +284,11 @@ def main() -> None:
             raise SystemExit(f'{source.name}: expected at least 13 pages, found {len(pages[lang])}')
 
     version, published, source_hashes = get_release(pages, force_bump=args.force_bump)
+    downloads = ROOT / 'public' / 'downloads'
+    downloads.mkdir(parents=True, exist_ok=True)
+    for lang, config in LANGUAGES.items():
+        shutil.copyfile(SOURCES / config['file'], downloads / f'rulebook_{lang}.pdf')
+
     for lang, config in LANGUAGES.items():
         locale_dir = DOCS / lang
         locale_dir.mkdir(parents=True, exist_ok=True)

@@ -1,4 +1,5 @@
 ---
+const base = import.meta.env.BASE_URL;
 const languages = [
   { code: 'en', label: 'English', title: 'Six Realms Rulebook', description: 'A clear, searchable guide to the Six Realms tabletop role-playing game.' },
   { code: 'tr', label: 'Türkçe', title: 'Six Realms Kural Kitabı', description: 'Six Realms masaüstü rol yapma oyunu için aranabilir, anlaşılır kılavuz.' },
@@ -12,7 +13,7 @@ const languages = [
     <meta name="theme-color" content="#f7f8fa" />
     <meta name="description" content="Six Realms bilingual tabletop role-playing game rulebook." />
     <title>Six Realms — Rulebook</title>
-    <script is:inline src="/language-preference.js"></script>
+    <script is:inline src="/Six-Realms/language-preference.js"></script>
     <style>
       :root { color-scheme: light dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
       * { box-sizing: border-box; }
@@ -35,9 +36,10 @@ const languages = [
       <h1>Six Realms</h1>
       <p>Choose your language to open the complete rulebook. The site remembers your choice on this device.</p>
       <nav aria-label="Choose language">
-        {languages.map(({ code, label }) => <a href={`/${code}/`}>{label}</a>)}
+        {languages.map(({ code, label }) => <a href={`${base}/${code}/`}>{label}</a>)}
+        {languages.map(({ code, label }) => <a class="download" href={`${base}/downloads/rulebook_${code}.pdf`} download>{label} PDF</a>)}
       </nav>
-      <footer>© 2026 DM C.K.B. · <a href="https://sixrealms.com/">SixRealms.com</a></footer>
+      <footer>© 2026 DM C.K.B. · Six Realms Rulebook</footer>
     </main>
   </body>
 </html>
