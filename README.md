@@ -1,1 +1,70 @@
-# Six-Realms
+# Six Realms Rulebook
+
+Astro + Starlight ile hazırlanmış, İngilizce/Türkçe, aranabilir ve mobil uyumlu kural kitabı. Yayın rotaları `/en/` ve `/tr/`; site statik olarak GitHub Pages üzerinde çalışır.
+
+## Depo yapısı
+
+```text
+.
+├── .github/workflows/deploy.yml   # PDF -> Markdown -> build -> Pages
+├── sources/rulebook_{en,tr}.pdf   # Sabit isimli güncel PDF kaynakları
+├── scripts/extract_rulebook.py    # Metin/bölüm/tablo çıkarımı, sürüm üretimi
+├── src/content/docs/{en,tr}/      # Otomatik üretilen Markdown
+├── src/content.config.ts          # Starlight içerik koleksiyonu
+├── src/pages/index.astro          # Dil seçimi giriş sayfası
+├── src/styles/custom.css          # Sade okunabilirlik ayarları
+├── public/CNAME                   # sixrealms.com
+├── public/version.json            # Üretilen sürüm ve tarih bilgisi
+├── astro.config.mjs
+└── package.json
+```
+
+## Mevcut depoda kullanma
+
+Bu uygulama mevcut `serhatbirben-oss/Six-Realms` deposuna eklenmiştir; ayrı depo oluşturulmadı. Çalışma dalı `arena/a75ad2ad-six-realms`; değişiklikleri bu dala göndermek için:
+
+```sh
+git add .
+git commit -m "Add bilingual Six Realms rulebook site"
+git push origin arena/a75ad2ad-six-realms
+```
+
+Kaynak PDF’lerin adları `sources/rulebook_en.pdf` ve `sources/rulebook_tr.pdf` olmalı. GitHub Actions için **Settings → Actions → General → Workflow permissions → Read and write permissions** seçin. Pages için **Settings → Pages → Build and deployment → Source: GitHub Actions** seçin. Workflow `main` ile çalışma dalında çalışıp Pages’e yayımlar.
+
+Yerelde çalıştırmak için Node.js 24 ve Python 3 kurun:
+
+   ```sh
+   npm ci
+   python -m venv .venv
+   . .venv/bin/activate       # Windows: .venv\\Scripts\\activate
+   pip install -r requirements.txt
+   python scripts/extract_rulebook.py
+   npm run dev
+   ```
+
+## Güncelleme
+
+`rulebook_en.pdf` ve/veya `rulebook_tr.pdf` dosyasını aynı adla `sources/` içine koyup commit/push edin. Action metni baştan çıkarır, Markdown’ı yeniden üretir, sürüm/tarihi günceller, üretilen dosyaları commitleyip Pages’e yayınlar. Eski Markdown elle silinmez. PDF’de sürüm yoksa sürüm patch’i otomatik artar; aynı sürüm ve eski tarih bırakılmışsa yeni tarih atanır.
+
+Elle çalıştırma: **Actions → Build and deploy rulebook → Run workflow**. Bilerek sürüm artırmak için `force_release` kutusunu seçin. Yerelde zorunlu patch artırımı: `python scripts/extract_rulebook.py --force-bump`.
+
+PDF sayfaları metin tabanlıysa başlıklar, paragraflar ve dayanıklılık tablosu çıkarılır. Taranmış PDF/OCR gerekirse kaynak PDF önce metin tanımalı olmalıdır. İlk yayından önce İngilizce/Türkçe metni kaynak PDF ile karşılaştırın; PDF’te bulunmayan WhatsApp QR görseli aktarılmaz.
+
+## GitHub Pages + SixRealms.com
+
+1. Domain kayıt kuruluşunda DNS kayıtlarını ekleyin:
+
+   | Tür | Host | Değer |
+   | --- | --- | --- |
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | CNAME | `www` | `serhatbirben-oss.github.io` |
+
+   İsteğe bağlı IPv6 `AAAA` kayıtları: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
+2. Depoda `public/CNAME` içeriğinin `sixrealms.com` olduğundan emin olun.
+3. Depo **Settings → Pages → Custom domain** alanına `sixrealms.com` yazıp kaydedin. DNS doğrulaması tamamlanınca **Enforce HTTPS** seçeneğini açın.
+4. DNS yayılımından sonra `https://sixrealms.com/en/` ve `https://sixrealms.com/tr/` adreslerini doğrulayın.
+
+DNS değişiklikleri birkaç saat, bazı durumlarda 24–48 saat sürebilir.
