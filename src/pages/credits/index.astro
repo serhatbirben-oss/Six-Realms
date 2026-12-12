@@ -39,16 +39,18 @@ const supporters = [
       <div class="fade fade-top" aria-hidden="true"></div>
       <div class="fade fade-bottom" aria-hidden="true"></div>
       <div class="credits-roll">
-        <p class="overline">SIX REALMS · KÜNYE</p>
-        <h1>Ceyhun Kaan Birben</h1>
-        <p class="role">Evren Yazarı <span>·</span> Oyun Tasarımcısı <span>·</span> DM</p>
+        <p class="overline">SIX REALMS · KÜNYE VE TEŞEKKÜRLER</p>
+        <h1>Bu dünya birlikte kuruldu.</h1>
+        <p class="thanks">Emeği geçen herkese teşekkürler.</p>
+        <p class="thanks-en">Thank you to everyone who helped shape Six Realms.</p>
         <div class="separator" aria-hidden="true"></div>
-        <p class="overline supporters-heading">TEST OYUNCULARI<br />VE DESTEKÇİLER</p>
+        <p class="overline role">EVREN YAZARI <span>·</span> OYUN TASARIMI <span>·</span> DM</p>
+        <p class="name">Ceyhun Kaan Birben</p>
+        <div class="separator" aria-hidden="true"></div>
+        <p class="overline supporters-heading">TEST OYUNCULARI VE DESTEKÇİLER</p>
         <div class="names">
           {supporters.map((name) => <p class="name">{name}</p>)}
         </div>
-        <p class="thanks">Katkınız ve desteğiniz için teşekkürler.</p>
-        <p class="thanks-en">Thank you for being part of Six Realms.</p>
         <p class="endmark">SIX REALMS</p>
       </div>
     </main>
@@ -67,14 +69,14 @@ const supporters = [
   .stage { position: relative; height: calc(100svh - 70px); overflow: hidden; text-align: center; }
   .credits-roll { position: absolute; top: 0; left: 50%; width: min(90%, 760px); padding: 0 0 10vh; animation: credits-crawl 76s linear both; }
   .overline { margin: 0 0 24px; color: #d9a1a2; font-size: .76rem; font-weight: 800; letter-spacing: .24em; line-height: 1.7; }
-  h1 { margin: 0; color: #fff; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.5rem, 7vw, 5.4rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.06; }
-  .role { margin: 20px 0 0; color: #d5d0ca; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1rem, 2.6vw, 1.35rem); letter-spacing: .04em; }
+  h1 { margin: 0; color: #fff; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 5vw, 4.2rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.06; }
+  .role { margin: 0 0 15px; color: #d9a1a2; font-family: inherit; font-size: .72rem; font-weight: 800; letter-spacing: .2em; }
   .role span { color: #a92730; padding-inline: .25em; }
-  .separator { width: 38px; height: 2px; margin: 50px auto 48px; background: #a92730; }
+  .separator { width: 38px; height: 2px; margin: 42px auto; background: #a92730; }
   .supporters-heading { margin-bottom: 32px; color: #d9a1a2; }
   .names { display: grid; gap: 22px; }
   .name { margin: 0; color: #f5f1eb; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.35rem, 3.4vw, 2rem); font-weight: 500; letter-spacing: .02em; }
-  .thanks { margin: 58px 0 8px; color: #d9a1a2; font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; }
+  .thanks { margin: 22px 0 8px; color: #d9a1a2; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; }
   .thanks-en { margin: 0; color: #aaa39d; font-size: .92rem; }
   .endmark { margin: 54px 0 0; color: #fff; font-size: .76rem; font-weight: 800; letter-spacing: .3em; }
   .fade { position: absolute; z-index: 1; right: 0; left: 0; height: 16vh; pointer-events: none; }

@@ -24,7 +24,8 @@ const languages = [
       .topbar { display: flex; height: 100%; align-items: center; justify-content: space-between; }
       .brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; font-size: .88rem; font-weight: 800; letter-spacing: .18em; text-decoration: none; }
       .mark { width: 13px; height: 13px; transform: rotate(45deg); border: 1px solid #d8a2a2; background: #a92730; }
-      .header-note { color: #c5c1bd; font-size: .82rem; letter-spacing: .06em; }
+      .header-note { color: #e0d2d0; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-decoration: none; }
+      .header-note:hover, .header-note:focus-visible { color: #fff; text-decoration: underline; text-decoration-color: #d74b54; text-underline-offset: 5px; }
       main { padding: 0 0 72px; }
       .hero { display: grid; min-height: min(760px, calc(100vh - 140px)); grid-template-columns: minmax(0, 1.05fr) minmax(390px, .95fr); align-content: center; align-items: center; gap: clamp(40px, 8vw, 120px); padding-block: 72px; }
       .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; color: #9f242c; font-size: .72rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
@@ -62,7 +63,7 @@ const languages = [
     <header class="masthead">
       <div class="shell topbar">
         <a class="brand" href={`${base}/`}><span class="mark" aria-hidden="true"></span><span>SIX REALMS</span></a>
-        <span class="header-note">OFFICIAL RULEBOOKS</span>
+        <a class="header-note" href={`${base}/credits/`}>KÜNYE &amp; EKİP</a>
       </div>
     </header>
     <main>
