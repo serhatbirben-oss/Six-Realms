@@ -17,6 +17,7 @@ Live site: <https://serhatbirben-oss.github.io/Six-Realms/>
 ├── src/pages/tr/index.astro       # Turkish PDF page
 ├── public/covers/                 # generated cover images
 ├── public/downloads/              # generated PDF copies
+├── public/images/community-qr.png # WhatsApp community QR code
 └── public/version.json            # generated source hashes and release info
 ```
 
