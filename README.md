@@ -1,72 +1,40 @@
 # Six Realms Rulebook
 
-Astro + Starlight ile hazırlanmış, İngilizce/Türkçe PDF kitaplığı. Sade, kırmızı vurgulu ana sayfada dil seçilir; dil sayfalarında kapak, PDF’yi aç/indir ve dil seçimine geri dön bağlantıları bulunur. Kitap metni PDF dışında sitede yayımlanmaz. Ücretsiz adres: https://serhatbirben-oss.github.io/Six-Realms/
+A minimal bilingual PDF library built with Astro. Visitors choose English or Türkçe, then see that edition’s cover and two clear actions: open the original PDF in-browser or download it. The site intentionally contains no online book text, search, sidebar, or documentation interface.
 
-## Depo yapısı
+Live site: <https://serhatbirben-oss.github.io/Six-Realms/>
+
+## Structure
 
 ```text
 .
-├── .github/workflows/deploy.yml   # PDF -> assets -> build -> Pages
-├── sources/rulebook_{en,tr}.pdf   # Sabit isimli güncel PDF kaynakları
-├── scripts/extract_rulebook.py    # PDF kopyaları, kapaklar ve sürüm bilgisi
-├── src/content/docs/{en,tr}/      # Dil başına kapak/PDF sayfası; kitap metni yok
-├── src/content.config.ts          # Starlight içerik koleksiyonu
-├── src/pages/index.astro          # Dil seçimi giriş sayfası
-├── src/styles/custom.css          # Sade okunabilirlik ayarları
-├── public/version.json            # Üretilen sürüm ve tarih bilgisi
-├── public/covers/                  # Kaynak PDF’lerden üretilen kapak görselleri
-├── public/downloads/               # Build sırasında kopyalanan PDF indirmeleri
-├── astro.config.mjs
-└── package.json
+├── .github/workflows/deploy.yml   # prepare PDF assets, build, deploy to Pages
+├── sources/rulebook_{en,tr}.pdf   # source PDFs; keep these filenames
+├── scripts/extract_rulebook.py    # PDF copies, cover images, release metadata
+├── src/components/EditionPage.astro
+├── src/pages/index.astro          # language chooser
+├── src/pages/en/index.astro       # English PDF page
+├── src/pages/tr/index.astro       # Turkish PDF page
+├── public/covers/                 # generated cover images
+├── public/downloads/              # generated PDF copies
+└── public/version.json            # generated source hashes and release info
 ```
 
-## Mevcut depoda kullanma
+## Local development
 
-Bu uygulama mevcut `serhatbirben-oss/Six-Realms` deposuna eklenmiştir; ayrı depo oluşturulmadı. Çalışma dalı `arena/a75ad2ad-six-realms`; değişiklikleri bu dala göndermek için:
+Requires Node.js 24 and Python 3.
 
 ```sh
-git add .
-git commit -m "Add bilingual Six Realms rulebook site"
-git push origin arena/a75ad2ad-six-realms
+npm ci
+python -m venv .venv
+. .venv/bin/activate       # Windows: .venv\\Scripts\\activate
+pip install -r requirements.txt
+python scripts/extract_rulebook.py
+npm run dev
 ```
 
-Kaynak PDF’lerin adları `sources/rulebook_en.pdf` ve `sources/rulebook_tr.pdf` olmalı. GitHub Actions için **Settings → Actions → General → Workflow permissions → Read and write permissions** seçin. Pages için **Settings → Pages → Build and deployment → Source: GitHub Actions** seçin. Workflow `main` ile çalışma dalında çalışıp Pages’e yayımlar.
+## Updating the books
 
-Yerelde çalıştırmak için Node.js 24 ve Python 3 kurun:
+Replace either source PDF in `sources/` while keeping its filename (`rulebook_en.pdf` or `rulebook_tr.pdf`), then commit and push. GitHub Actions regenerates the public PDF copies and cover images and deploys the site. It never publishes the extracted book text. For an intentional release version bump, run the workflow manually with `force_release`, or run `python scripts/extract_rulebook.py --force-bump` locally.
 
-   ```sh
-   npm ci
-   python -m venv .venv
-   . .venv/bin/activate       # Windows: .venv\\Scripts\\activate
-   pip install -r requirements.txt
-   python scripts/extract_rulebook.py
-   npm run dev
-   ```
-
-## Güncelleme
-
-`rulebook_en.pdf` ve/veya `rulebook_tr.pdf` dosyasını aynı adla `sources/` içine koyup commit/push edin. Action yeni kapak görsellerini ve PDF kopyalarını üretip Pages’e yayımlar; web sayfalarında PDF metni/kitap bölümleri gösterilmez. Kaynak PDF’deki sürüm/tarih bilgisi `public/version.json` içine alınır.
-
-Elle çalıştırma: **Actions → Build and deploy rulebook → Run workflow**. Bilerek sürüm artırmak için `force_release` kutusunu seçin. Yerelde zorunlu patch artırımı: `python scripts/extract_rulebook.py --force-bump`.
-
-PDF sayfaları metin tabanlıysa başlıklar, paragraflar ve dayanıklılık tablosu çıkarılır. Taranmış PDF/OCR gerekirse kaynak PDF önce metin tanımalı olmalıdır. İlk yayından önce İngilizce/Türkçe metni kaynak PDF ile karşılaştırın; PDF’te bulunmayan WhatsApp QR görseli aktarılmaz.
-
-## İsteğe bağlı: kendi alan adın
-
-`SixRealms.com` gibi bir alan adın varsa ve DNS yönetimine erişebiliyorsan, özel alan adı bağlayabilirsin. Alan adı/DNS erişimi yoksa ücretsiz GitHub Pages adresini kullan; başka bir ayar gerekmiyor.
-
-1. DNS yönetim panelinde kayıtları ekle:
-
-   | Tür | Host | Değer |
-   | --- | --- | --- |
-   | A | `@` | `185.199.108.153` |
-   | A | `@` | `185.199.109.153` |
-   | A | `@` | `185.199.110.153` |
-   | A | `@` | `185.199.111.153` |
-   | CNAME | `www` | `serhatbirben-oss.github.io` |
-
-   İsteğe bağlı IPv6 `AAAA` kayıtları: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
-2. Depo **Settings → Pages → Custom domain** alanına `sixrealms.com` yazıp kaydedin. Bu dalın build ayarı özel alan adı için yapılandırılmalıdır (`astro.config.mjs` içindeki `site`/`base`). DNS doğrulaması tamamlanınca **Enforce HTTPS** seçeneğini açın.
-3. DNS yayılımından sonra `https://sixrealms.com/en/` ve `https://sixrealms.com/tr/` adreslerini doğrulayın.
-
-DNS değişiklikleri birkaç saat, bazı durumlarda 24–48 saat sürebilir.
+GitHub Pages must use **Settings → Pages → Build and deployment → GitHub Actions**. The free site address is the link above.

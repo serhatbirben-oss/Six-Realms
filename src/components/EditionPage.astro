@@ -1,0 +1,102 @@
+---
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const editions = {
+  en: {
+    htmlLang: 'en', title: 'Six Realms Rulebook', label: 'ENGLISH EDITION',
+    description: 'The official tabletop role-playing game rulebook.',
+    open: 'Read PDF online', download: 'Download PDF', back: '← Back to language selection',
+    coverAlt: 'Six Realms Rulebook cover', footer: 'ENGLISH EDITION',
+  },
+  tr: {
+    htmlLang: 'tr', title: 'Six Realms Kural Kitabı', label: 'TÜRKÇE BASKI',
+    description: 'Resmî masaüstü rol yapma oyunu kural kitabı.',
+    open: 'PDF’yi çevrimiçi oku', download: 'PDF’yi indir', back: '← Dil seçimine dön',
+    coverAlt: 'Six Realms Kural Kitabı kapağı', footer: 'TÜRKÇE BASKI',
+  },
+};
+const edition = editions[lang];
+const pdfUrl = `${base}/downloads/rulebook_${lang}.pdf`;
+const coverUrl = `${base}/covers/rulebook_${lang}.jpg`;
+---
+<!doctype html>
+<html lang={edition.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151515" />
+    <meta name="description" content={edition.description} />
+    <title>{edition.title} · Six Realms</title>
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <script is:inline src="/Six-Realms/language-preference.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="shell topbar">
+        <a class="brand" href={`${base}/`} aria-label="Six Realms — language selection">
+          <span class="mark" aria-hidden="true"></span><span>SIX REALMS</span>
+        </a>
+        <a class="back" href={`${base}/`}>{edition.back}</a>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="edition" aria-labelledby="edition-title">
+        <div class="copy">
+          <p class="eyebrow">{edition.label}</p>
+          <h1 id="edition-title">{edition.title}</h1>
+          <p class="description">{edition.description}</p>
+          <div class="actions">
+            <a class="button button-primary" href={pdfUrl} target="_blank" rel="noreferrer">{edition.open}</a>
+            <a class="button" href={pdfUrl} download>{edition.download}</a>
+          </div>
+        </div>
+        <a class="cover" href={pdfUrl} target="_blank" rel="noreferrer" aria-label={edition.open}>
+          <img src={coverUrl} alt={edition.coverAlt} />
+        </a>
+      </section>
+      <footer class="edition-footer"><span>SIX REALMS</span><span class="separator">·</span><span>{edition.footer}</span></footer>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { background: #f3f2f0; }
+  :global(body) { min-height: 100vh; margin: 0; color: #211f1d; background: #f3f2f0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .shell { width: min(100% - 48px, 1160px); margin-inline: auto; }
+  .masthead { color: white; background: #151515; }
+  .topbar { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; color: white; font-size: .85rem; font-weight: 800; letter-spacing: .18em; text-decoration: none; }
+  .mark { width: 13px; height: 13px; transform: rotate(45deg); border: 1px solid #d8a2a2; background: #a92730; }
+  .back { color: #e4dfdc; font-size: .82rem; font-weight: 600; text-decoration: none; }
+  .back:hover, .back:focus-visible { color: white; text-decoration: underline; text-decoration-color: #d74b54; text-underline-offset: 5px; }
+  .edition { display: grid; grid-template-columns: minmax(0, .9fr) minmax(260px, 1fr); align-items: center; gap: clamp(42px, 8vw, 112px); min-height: min(700px, calc(100vh - 145px)); padding-block: clamp(56px, 8vw, 104px); }
+  .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; color: #a92730; font-size: .72rem; font-weight: 800; letter-spacing: .18em; }
+  .eyebrow::before { width: 28px; height: 2px; background: #a92730; content: ""; }
+  h1 { max-width: 580px; margin: 0; color: #171615; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.8rem, 5.3vw, 5rem); font-weight: 500; letter-spacing: -.05em; line-height: 1.02; }
+  .description { max-width: 440px; margin: 24px 0 30px; color: #68625d; font-size: 1.05rem; line-height: 1.75; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 20px; border: 1px solid #c9c4bf; border-radius: 2px; color: #292522; background: white; font-size: .87rem; font-weight: 700; text-decoration: none; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+  .button:hover, .button:focus-visible { border-color: #a92730; color: #a92730; }
+  .button-primary { border-color: #a92730; color: white; background: #a92730; }
+  .button-primary:hover, .button-primary:focus-visible { border-color: #851f26; color: white; background: #851f26; }
+  .cover { display: block; width: min(100%, 430px); justify-self: center; padding: 16px; border: 1px solid #e1dedb; background: white; box-shadow: 0 24px 58px rgb(30 25 21 / 12%); transition: transform .2s ease, box-shadow .2s ease; }
+  .cover:hover { transform: translateY(-4px); box-shadow: 0 30px 68px rgb(30 25 21 / 16%); }
+  .cover img { display: block; width: 100%; max-height: 530px; object-fit: contain; }
+  .edition-footer { display: flex; min-height: 58px; align-items: center; gap: 8px; border-top: 1px solid #dfdcd9; color: #77716c; font-size: .7rem; font-weight: 700; letter-spacing: .12em; }
+  .separator { color: #a92730; }
+  @media (max-width: 700px) {
+    .shell { width: min(100% - 32px, 540px); }
+    .topbar { min-height: 66px; }
+    .edition { grid-template-columns: 1fr; gap: 34px; min-height: auto; padding-block: 42px 38px; }
+    .cover { order: 0; width: min(78%, 320px); padding: 12px; }
+    .copy { order: 1; }
+    .cover img { max-height: 390px; }
+    h1 { font-size: clamp(2.7rem, 11vw, 4rem); }
+    .description { margin: 14px 0 22px; font-size: .98rem; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .button { min-height: 50px; padding: 10px; font-size: .78rem; text-align: center; }
+  }
+  @media (max-width: 390px) { .brand { font-size: .74rem; } .back { font-size: .72rem; } .actions { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+</style>
