@@ -32,7 +32,12 @@ LANGUAGES = {
             ('05-play', 'Magic, Combat, Death and Rest', 11, 12),
             ('06-dm-guide', 'DM Guide', 13, 13),
         ],
-        'intro': 'Welcome to Six Realms',
+        'intro': 'English Rulebook',
+        'edition_label': 'ENGLISH EDITION',
+        'intro_text': 'Open the original PDF in your browser without downloading, download a copy, or read the rulebook chapter by chapter below.',
+        'read_pdf_label': 'Read PDF online',
+        'download_pdf_label': 'Download PDF',
+        'browse_label': 'Read by chapters',
         'sheet': 'Character Sheet',
         'community': 'Community',
         'table': [
@@ -55,7 +60,12 @@ LANGUAGES = {
             ('05-play', 'Büyü, Dövüş, Ölüm ve Dinlenme', 11, 12),
             ('06-dm-guide', 'DM Rehberi', 13, 13),
         ],
-        'intro': 'Six Realms’e Hoş Geldiniz',
+        'intro': 'Türkçe Kural Kitabı',
+        'edition_label': 'TÜRKÇE BASKI',
+        'intro_text': 'PDF’yi indirmeden tarayıcıda açın, cihazınıza indirin veya aşağıda bölüm bölüm okuyun.',
+        'read_pdf_label': 'PDF’yi çevrimiçi oku',
+        'download_pdf_label': 'PDF’yi indir',
+        'browse_label': 'Bölüm bölüm oku',
         'sheet': 'Karakter Kâğıdı',
         'community': 'Topluluk',
         'table': [
@@ -306,9 +316,32 @@ def main() -> None:
     for lang, config in LANGUAGES.items():
         locale_dir = DOCS / lang
         locale_dir.mkdir(parents=True, exist_ok=True)
+        pdf_url = f'/Six-Realms/downloads/rulebook_{lang}.pdf'
+        cover_url = f'/Six-Realms/covers/rulebook_{lang}.jpg'
+        first_chapter = f'/Six-Realms/{lang}/{config["chapters"][0][0]}/'
+        edition = 'Six Realms Rulebook' if lang == 'en' else 'Six Realms Kural Kitabı'
+        edition_card = f'''<div class="rulebook-home">
+  <a class="rulebook-home-cover" href="{pdf_url}" target="_blank" rel="noreferrer" aria-label="{config['read_pdf_label']}">
+    <img src="{cover_url}" alt="{edition} kapağı" />
+  </a>
+  <div class="rulebook-home-copy">
+    <p class="rulebook-edition">{config['edition_label']}</p>
+    <h2>{edition}</h2>
+    <p>{config['intro_text']}</p>
+    <div class="rulebook-actions">
+      <a class="rulebook-button rulebook-button-primary" href="{pdf_url}" target="_blank" rel="noreferrer">{config['read_pdf_label']}</a>
+      <a class="rulebook-button" href="{pdf_url}" download>{config['download_pdf_label']}</a>
+    </div>
+    <p class="rulebook-chapters"><a href="{first_chapter}">{config['browse_label']} →</a></p>
+  </div>
+</div>
+
+---
+
+'''
         intro = format_page(pages[lang][1], lang, 2)
         intro += '\n\n' + ('**Edition:** ' if lang == 'en' else '**Baskı:** ') + f'{version} · {published}'
-        (locale_dir / 'index.md').write_text(frontmatter(config['intro'], config['intro']) + intro + '\n', encoding='utf-8')
+        (locale_dir / 'index.md').write_text(frontmatter(config['intro'], config['intro']) + edition_card + intro + '\n', encoding='utf-8')
 
         for slug, title, first, last in config['chapters']:
             body = []
