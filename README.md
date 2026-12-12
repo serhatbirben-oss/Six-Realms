@@ -1,8 +1,10 @@
 # Six Realms Rulebook
 
-A minimal bilingual PDF library built with Astro. Visitors choose English or Türkçe, then see that edition’s cover and two clear actions: open the original PDF in-browser or download it. The site intentionally contains no online book text, search, sidebar, or documentation interface.
+A bilingual rulebook site built with Astro. Visitors can choose English or Türkçe, open the original PDF in-browser, or download it. The long-form homepage also features the community QR and contributor credits; it contains no online book text, search, or documentation sidebar.
 
 Live site: <https://serhatbirben-oss.github.io/Six-Realms/>
+
+Homepage engraving: *Knights 1527 woodcut*, unknown author, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Knights_1527_woodcut.jpg), marked public domain.
 
 ## Structure
 

@@ -44,8 +44,10 @@ const editions = [
       .main-nav a { color: #e3dfdc; font-size: .82rem; text-decoration: none; transition: color .15s ease; }
       .main-nav a:hover, .main-nav a:focus-visible { color: #fff; text-decoration: underline; text-decoration-color: #d74b54; text-underline-offset: 6px; }
       .hero { display: grid; min-height: min(760px, calc(100svh - 76px)); grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); align-content: center; align-items: center; gap: clamp(34px, 6vw, 80px); padding-block: 52px 62px; }
-      .hero-art { display: flex; min-height: 480px; align-items: center; justify-content: center; margin: 0; }
-      .hero-art img { display: block; width: min(100%, 440px); max-height: 610px; object-fit: contain; mix-blend-mode: multiply; }
+      .hero-art { display: flex; min-height: 480px; flex-direction: column; align-items: center; justify-content: center; margin: 0; }
+      .hero-art img { display: block; width: min(100%, 500px); max-height: 560px; object-fit: contain; mix-blend-mode: multiply; }
+      .art-credit { margin-top: 9px; color: #8a837d; font-size: .68rem; text-align: center; }
+      .art-credit a { color: #77645f; text-decoration: underline; text-underline-offset: 2px; }
       .hero-copy { max-width: 650px; }
       .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; color: #9f242c; font-size: .72rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
       .eyebrow::before { width: 30px; height: 2px; flex: 0 0 auto; background: #a92730; content: ""; }
@@ -137,7 +139,8 @@ const editions = [
     <main>
       <section class="shell hero" aria-labelledby="welcome-title">
         <figure class="hero-art">
-          <img src={`${base}/images/hero-knight.jpg`} alt="A battle-worn, skull-masked knight with a war hammer, illustrated in ink." width="896" height="1200" fetchpriority="high" />
+          <img src={`${base}/images/knights-1527-woodcut.jpg`} alt="A 1527 black-and-white woodcut depicting a knight fighting a dragon." width="1890" height="1674" fetchpriority="high" />
+          <figcaption class="art-credit">1527 woodcut · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Knights_1527_woodcut.jpg" target="_blank" rel="noreferrer">Wikimedia Commons</a></figcaption>
         </figure>
         <div class="hero-copy">
           <p class="eyebrow">SIX REALMS · TABLETOP ROLE-PLAYING GAME</p>
