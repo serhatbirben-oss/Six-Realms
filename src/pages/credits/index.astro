@@ -21,33 +21,36 @@ const supporters = [
 ];
 ---
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-site-language="tr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101112" />
-    <meta name="description" content="Six Realms evreninin yazarı, DM'i, test oyuncuları ve destekçileri." />
+    <meta name="description" data-description-tr="Six Realms evreninin yazarı, DM'i, test oyuncuları ve destekçileri." data-description-en="Meet the creator, game master, playtesters and supporters of Six Realms." content="Six Realms evreninin yazarı, DM'i, test oyuncuları ve destekçileri." />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
-    <title>Künye · Destekçiler ve Test Oyuncuları — Six Realms</title>
+    <title data-title-tr="Künye · Destekçiler ve Test Oyuncuları — Six Realms" data-title-en="Credits · Playtesters and Supporters — Six Realms">Künye · Destekçiler ve Test Oyuncuları — Six Realms</title>
+    <script is:inline src="/Six-Realms/language-preference.js"></script>
   </head>
   <body>
     <header class="topbar">
       <a class="brand" href={`${base}/`}><span class="mark" aria-hidden="true"></span>SIX REALMS</a>
-      <a class="back" href={`${base}/`}>← Ana sayfaya dön</a>
+      <div class="header-actions">
+        <a class="back" href={`${base}/`}><span class="lang-tr">← Ana sayfaya dön</span><span class="lang-en">← Back to home</span></a>
+        <button class="language-toggle" type="button" data-site-language-toggle aria-label="Switch site language to English">English</button>
+      </div>
     </header>
     <main class="stage" aria-label="Six Realms film sonu jeneriği">
       <div class="fade fade-top" aria-hidden="true"></div>
       <div class="fade fade-bottom" aria-hidden="true"></div>
       <div class="credits-roll">
-        <p class="overline">SIX REALMS · KÜNYE VE TEŞEKKÜRLER</p>
-        <h1>Bu dünya birlikte kuruldu.</h1>
-        <p class="thanks">Emeği geçen herkese teşekkürler.</p>
-        <p class="thanks-en">Thank you to everyone who helped shape Six Realms.</p>
+        <p class="overline"><span class="lang-tr">SIX REALMS · KÜNYE VE TEŞEKKÜRLER</span><span class="lang-en">SIX REALMS · CREDITS &amp; THANKS</span></p>
+        <h1><span class="lang-tr">Bu dünya birlikte kuruldu.</span><span class="lang-en">Built together.</span></h1>
+        <p class="thanks"><span class="lang-tr">Emeği geçen herkese teşekkürler.</span><span class="lang-en">Thank you to everyone who helped shape Six Realms.</span></p>
         <div class="separator" aria-hidden="true"></div>
-        <p class="overline role">EVREN YAZARI <span>·</span> OYUN TASARIMI <span>·</span> DM</p>
+        <p class="overline role"><span class="lang-tr">EVREN YAZARI <span class="role-separator">·</span> OYUN TASARIMI <span class="role-separator">·</span> DM</span><span class="lang-en">SETTING &amp; WRITING <span class="role-separator">·</span> GAME DESIGN <span class="role-separator">·</span> GAME MASTER</span></p>
         <p class="name">Ceyhun Kaan Birben</p>
         <div class="separator" aria-hidden="true"></div>
-        <p class="overline supporters-heading">TEST OYUNCULARI VE DESTEKÇİLER</p>
+        <p class="overline supporters-heading"><span class="lang-tr">TEST OYUNCULARI VE DESTEKÇİLER</span><span class="lang-en">PLAYTESTERS &amp; SUPPORTERS</span></p>
         <div class="names">
           {supporters.map((name) => <p class="name">{name}</p>)}
         </div>
@@ -60,10 +63,14 @@ const supporters = [
 <style>
   :global(*) { box-sizing: border-box; }
   :global(html), :global(body) { width: 100%; min-height: 100%; margin: 0; background: #101112; }
+  :global(html[data-site-language='tr'] .lang-en), :global(html[data-site-language='en'] .lang-tr) { display: none !important; }
   :global(body) { color: #f4f1ec; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow: hidden; }
   .topbar { position: relative; z-index: 2; display: flex; height: 70px; align-items: center; justify-content: space-between; padding-inline: max(24px, calc((100vw - 1120px) / 2)); border-bottom: 1px solid rgb(255 255 255 / 10%); background: #151515; }
   .brand { display: inline-flex; align-items: center; gap: 11px; color: #fff; font-size: .82rem; font-weight: 800; letter-spacing: .17em; text-decoration: none; }
   .mark { width: 12px; height: 12px; transform: rotate(45deg); border: 1px solid #e2b5b6; background: #a92730; }
+  .header-actions { display: flex; align-items: center; gap: 18px; }
+  .language-toggle { min-height: 36px; padding: 7px 12px; border: 1px solid #77716c; border-radius: 2px; color: #fff; background: transparent; font: inherit; font-size: .76rem; font-weight: 700; cursor: pointer; }
+  .language-toggle:hover, .language-toggle:focus-visible { border-color: #e2b5b6; background: rgb(255 255 255 / 8%); }
   .back { color: #c8c2bd; font-size: .82rem; text-decoration: none; }
   .back:hover, .back:focus-visible { color: white; }
   .stage { position: relative; height: calc(100svh - 70px); overflow: hidden; text-align: center; }
@@ -71,7 +78,7 @@ const supporters = [
   .overline { margin: 0 0 24px; color: #d9a1a2; font-size: .76rem; font-weight: 800; letter-spacing: .24em; line-height: 1.7; }
   h1 { margin: 0; color: #fff; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 5vw, 4.2rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.06; }
   .role { margin: 0 0 15px; color: #d9a1a2; font-family: inherit; font-size: .72rem; font-weight: 800; letter-spacing: .2em; }
-  .role span { color: #a92730; padding-inline: .25em; }
+  .role-separator { color: #a92730; padding-inline: .25em; }
   .separator { width: 38px; height: 2px; margin: 42px auto; background: #a92730; }
   .supporters-heading { margin-bottom: 32px; color: #d9a1a2; }
   .names { display: grid; gap: 22px; }

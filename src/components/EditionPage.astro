@@ -3,16 +3,16 @@ const { lang } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const editions = {
   en: {
-    htmlLang: 'en', title: 'Six Realms Rulebook', label: 'ENGLISH EDITION',
-    description: 'The official tabletop role-playing game rulebook.',
-    open: 'Read PDF online', download: 'Download PDF', back: '← Back to language selection',
-    coverAlt: 'Six Realms Rulebook cover', footer: 'ENGLISH EDITION',
+    title: 'Six Realms Rulebook', labelTr: 'İNGİLİZCE BASKI', labelEn: 'ENGLISH EDITION',
+    descriptionTr: 'Resmî İngilizce kural kitabını tarayıcıda açabilir veya PDF olarak indirebilirsiniz.',
+    descriptionEn: 'Open the official English rulebook in your browser or download it as a PDF.',
+    coverAltTr: 'Six Realms İngilizce kural kitabının kapağı', coverAltEn: 'Six Realms English rulebook cover', footerTr: 'İNGİLİZCE BASKI', footerEn: 'ENGLISH EDITION',
   },
   tr: {
-    htmlLang: 'tr', title: 'Six Realms Kural Kitabı', label: 'TÜRKÇE BASKI',
-    description: 'Resmî masaüstü rol yapma oyunu kural kitabı.',
-    open: 'PDF’yi çevrimiçi oku', download: 'PDF’yi indir', back: '← Dil seçimine dön',
-    coverAlt: 'Six Realms Kural Kitabı kapağı', footer: 'TÜRKÇE BASKI',
+    title: 'Six Realms Kural Kitabı', labelTr: 'TÜRKÇE BASKI', labelEn: 'TURKISH EDITION',
+    descriptionTr: 'Resmî Türkçe kural kitabını tarayıcıda açabilir veya PDF olarak indirebilirsiniz.',
+    descriptionEn: 'Open the official Turkish rulebook in your browser or download it as a PDF.',
+    coverAltTr: 'Six Realms Türkçe kural kitabının kapağı', coverAltEn: 'Six Realms Turkish rulebook cover', footerTr: 'TÜRKÇE BASKI', footerEn: 'TURKISH EDITION',
   },
 };
 const edition = editions[lang];
@@ -20,41 +20,44 @@ const pdfUrl = `${base}/downloads/rulebook_${lang}.pdf`;
 const coverUrl = `${base}/covers/rulebook_${lang}.jpg`;
 ---
 <!doctype html>
-<html lang={edition.htmlLang}>
+<html lang="tr" data-site-language="tr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#151515" />
-    <meta name="description" content={edition.description} />
-    <title>{edition.title} · Six Realms</title>
+    <meta name="description" data-description-tr={edition.descriptionTr} data-description-en={edition.descriptionEn} content={edition.descriptionTr} />
+    <title data-title-tr={`${edition.title} · Six Realms`} data-title-en={`${edition.title} · Six Realms`}>{edition.title} · Six Realms</title>
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <script is:inline src="/Six-Realms/language-preference.js"></script>
   </head>
   <body>
     <header class="masthead">
       <div class="shell topbar">
-        <a class="brand" href={`${base}/`} aria-label="Six Realms — language selection">
+        <a class="brand" href={`${base}/`} aria-label="Six Realms">
           <span class="mark" aria-hidden="true"></span><span>SIX REALMS</span>
         </a>
-        <a class="back" href={`${base}/`}>{edition.back}</a>
+        <div class="header-actions">
+          <a class="back" href={`${base}/`}><span class="lang-tr">← Ana sayfaya dön</span><span class="lang-en">← Back to home</span></a>
+          <button class="language-toggle" type="button" data-site-language-toggle aria-label="Switch site language to English">English</button>
+        </div>
       </div>
     </header>
     <main class="shell">
       <section class="edition" aria-labelledby="edition-title">
         <div class="copy">
-          <p class="eyebrow">{edition.label}</p>
+          <p class="eyebrow"><span class="lang-tr">{edition.labelTr}</span><span class="lang-en">{edition.labelEn}</span></p>
           <h1 id="edition-title">{edition.title}</h1>
-          <p class="description">{edition.description}</p>
+          <p class="description"><span class="lang-tr">{edition.descriptionTr}</span><span class="lang-en">{edition.descriptionEn}</span></p>
           <div class="actions">
-            <a class="button button-primary" href={pdfUrl} target="_blank" rel="noreferrer">{edition.open}</a>
-            <a class="button" href={pdfUrl} download>{edition.download}</a>
+            <a class="button button-primary" href={pdfUrl} target="_blank" rel="noreferrer"><span class="lang-tr">PDF’yi çevrimiçi oku</span><span class="lang-en">Read PDF online</span></a>
+            <a class="button" href={pdfUrl} download><span class="lang-tr">PDF’yi indir</span><span class="lang-en">Download PDF</span></a>
           </div>
         </div>
-        <a class="cover" href={pdfUrl} target="_blank" rel="noreferrer" aria-label={edition.open}>
-          <img src={coverUrl} alt={edition.coverAlt} />
+        <a class="cover" href={pdfUrl} target="_blank" rel="noreferrer" aria-label="Kural kitabı PDF’sini aç" data-aria-tr="Kural kitabı PDF’sini aç" data-aria-en="Open the rulebook PDF">
+          <img src={coverUrl} alt={edition.coverAltTr} data-alt-tr={edition.coverAltTr} data-alt-en={edition.coverAltEn} />
         </a>
       </section>
-      <footer class="edition-footer"><span>SIX REALMS</span><span class="separator">·</span><span>{edition.footer}</span></footer>
+      <footer class="edition-footer"><span>SIX REALMS</span><span class="separator">·</span><span><span class="lang-tr">{edition.footerTr}</span><span class="lang-en">{edition.footerEn}</span></span></footer>
     </main>
   </body>
 </html>
@@ -62,12 +65,16 @@ const coverUrl = `${base}/covers/rulebook_${lang}.jpg`;
 <style>
   :global(*) { box-sizing: border-box; }
   :global(html) { background: #f3f2f0; }
+  :global(html[data-site-language='tr'] .lang-en), :global(html[data-site-language='en'] .lang-tr) { display: none !important; }
   :global(body) { min-height: 100vh; margin: 0; color: #211f1d; background: #f3f2f0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
   .shell { width: min(100% - 48px, 1160px); margin-inline: auto; }
-  .masthead { color: white; background: #151515; }
+  .masthead { color: white; background: #151515; border-bottom: 4px solid #a92730; }
   .topbar { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 16px; }
   .brand { display: inline-flex; align-items: center; gap: 12px; color: white; font-size: .85rem; font-weight: 800; letter-spacing: .18em; text-decoration: none; }
   .mark { width: 13px; height: 13px; transform: rotate(45deg); border: 1px solid #d8a2a2; background: #a92730; }
+  .header-actions { display: flex; align-items: center; gap: 18px; }
+  .language-toggle { min-height: 36px; padding: 7px 12px; border: 1px solid #77716c; border-radius: 2px; color: #fff; background: transparent; font: inherit; font-size: .76rem; font-weight: 700; cursor: pointer; }
+  .language-toggle:hover, .language-toggle:focus-visible { border-color: #e2b5b6; background: rgb(255 255 255 / 8%); }
   .back { color: #e4dfdc; font-size: .82rem; font-weight: 600; text-decoration: none; }
   .back:hover, .back:focus-visible { color: white; text-decoration: underline; text-decoration-color: #d74b54; text-underline-offset: 5px; }
   .edition { display: grid; grid-template-columns: minmax(0, .9fr) minmax(260px, 1fr); align-items: center; gap: clamp(42px, 8vw, 112px); min-height: min(700px, calc(100vh - 145px)); padding-block: clamp(56px, 8vw, 104px); }
@@ -88,6 +95,7 @@ const coverUrl = `${base}/covers/rulebook_${lang}.jpg`;
   @media (max-width: 700px) {
     .shell { width: min(100% - 32px, 540px); }
     .topbar { min-height: 66px; }
+    .header-actions { gap: 10px; }
     .edition { grid-template-columns: 1fr; gap: 34px; min-height: auto; padding-block: 42px 38px; }
     .cover { order: 0; width: min(78%, 320px); padding: 12px; }
     .copy { order: 1; }
@@ -97,6 +105,6 @@ const coverUrl = `${base}/covers/rulebook_${lang}.jpg`;
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .button { min-height: 50px; padding: 10px; font-size: .78rem; text-align: center; }
   }
-  @media (max-width: 390px) { .brand { font-size: .74rem; } .back { font-size: .72rem; } .actions { grid-template-columns: 1fr; } }
+  @media (max-width: 390px) { .brand { font-size: .74rem; } .back { font-size: .72rem; } .language-toggle { padding-inline: 8px; font-size: .7rem; } .actions { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
 </style>
