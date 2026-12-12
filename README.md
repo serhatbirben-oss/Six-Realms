@@ -1,15 +1,15 @@
 # Six Realms Rulebook
 
-Astro + Starlight ile hazırlanmış, İngilizce/Türkçe, aranabilir ve mobil uyumlu kural kitabı. Ücretsiz yayın adresi: https://serhatbirben-oss.github.io/Six-Realms/ — diller `/en/` ve `/tr/` altında; iki PDF de doğrudan indirilebilir.
+Astro + Starlight ile hazırlanmış, İngilizce/Türkçe PDF kitaplığı. Ana sayfada dil seçilir; dil sayfasında yalnızca kapak ve PDF’yi aç/indir seçenekleri gösterilir. Kitap metni PDF dışında sitede yayımlanmaz. Ücretsiz adres: https://serhatbirben-oss.github.io/Six-Realms/
 
 ## Depo yapısı
 
 ```text
 .
-├── .github/workflows/deploy.yml   # PDF -> Markdown -> build -> Pages
+├── .github/workflows/deploy.yml   # PDF -> assets -> build -> Pages
 ├── sources/rulebook_{en,tr}.pdf   # Sabit isimli güncel PDF kaynakları
-├── scripts/extract_rulebook.py    # Metin/bölüm/tablo çıkarımı, sürüm üretimi
-├── src/content/docs/{en,tr}/      # Otomatik üretilen Markdown
+├── scripts/extract_rulebook.py    # PDF kopyaları, kapaklar ve sürüm bilgisi
+├── src/content/docs/{en,tr}/      # Dil başına kapak/PDF sayfası; kitap metni yok
 ├── src/content.config.ts          # Starlight içerik koleksiyonu
 ├── src/pages/index.astro          # Dil seçimi giriş sayfası
 ├── src/styles/custom.css          # Sade okunabilirlik ayarları
@@ -45,7 +45,7 @@ Yerelde çalıştırmak için Node.js 24 ve Python 3 kurun:
 
 ## Güncelleme
 
-`rulebook_en.pdf` ve/veya `rulebook_tr.pdf` dosyasını aynı adla `sources/` içine koyup commit/push edin. Action metni baştan çıkarır, Markdown’ı yeniden üretir, sürüm/tarihi günceller, üretilen dosyaları commitleyip Pages’e yayınlar. Eski Markdown elle silinmez. PDF’de sürüm yoksa sürüm patch’i otomatik artar; aynı sürüm ve eski tarih bırakılmışsa yeni tarih atanır.
+`rulebook_en.pdf` ve/veya `rulebook_tr.pdf` dosyasını aynı adla `sources/` içine koyup commit/push edin. Action yeni kapak görsellerini ve PDF kopyalarını üretip Pages’e yayımlar; web sayfalarında PDF metni/kitap bölümleri gösterilmez. Kaynak PDF’deki sürüm/tarih bilgisi `public/version.json` içine alınır.
 
 Elle çalıştırma: **Actions → Build and deploy rulebook → Run workflow**. Bilerek sürüm artırmak için `force_release` kutusunu seçin. Yerelde zorunlu patch artırımı: `python scripts/extract_rulebook.py --force-bump`.
 

@@ -34,10 +34,8 @@ LANGUAGES = {
         ],
         'intro': 'English Rulebook',
         'edition_label': 'ENGLISH EDITION',
-        'intro_text': 'Open the original PDF in your browser without downloading, download a copy, or read the rulebook chapter by chapter below.',
         'read_pdf_label': 'Read PDF online',
         'download_pdf_label': 'Download PDF',
-        'browse_label': 'Read by chapters',
         'sheet': 'Character Sheet',
         'community': 'Community',
         'table': [
@@ -62,10 +60,8 @@ LANGUAGES = {
         ],
         'intro': 'Türkçe Kural Kitabı',
         'edition_label': 'TÜRKÇE BASKI',
-        'intro_text': 'PDF’yi indirmeden tarayıcıda açın, cihazınıza indirin veya aşağıda bölüm bölüm okuyun.',
         'read_pdf_label': 'PDF’yi çevrimiçi oku',
         'download_pdf_label': 'PDF’yi indir',
-        'browse_label': 'Bölüm bölüm oku',
         'sheet': 'Karakter Kâğıdı',
         'community': 'Topluluk',
         'table': [
@@ -316,9 +312,13 @@ def main() -> None:
     for lang, config in LANGUAGES.items():
         locale_dir = DOCS / lang
         locale_dir.mkdir(parents=True, exist_ok=True)
+        # Keep the website as a language chooser and PDF shelf only. Remove any
+        # chapter/credits Markdown left from earlier generator versions.
+        for old_doc in locale_dir.glob('*.md'):
+            old_doc.unlink()
+
         pdf_url = f'/Six-Realms/downloads/rulebook_{lang}.pdf'
         cover_url = f'/Six-Realms/covers/rulebook_{lang}.jpg'
-        first_chapter = f'/Six-Realms/{lang}/{config["chapters"][0][0]}/'
         edition = 'Six Realms Rulebook' if lang == 'en' else 'Six Realms Kural Kitabı'
         edition_card = f'''<div class="rulebook-home">
   <a class="rulebook-home-cover" href="{pdf_url}" target="_blank" rel="noreferrer" aria-label="{config['read_pdf_label']}">
@@ -327,38 +327,14 @@ def main() -> None:
   <div class="rulebook-home-copy">
     <p class="rulebook-edition">{config['edition_label']}</p>
     <h2>{edition}</h2>
-    <p>{config['intro_text']}</p>
     <div class="rulebook-actions">
       <a class="rulebook-button rulebook-button-primary" href="{pdf_url}" target="_blank" rel="noreferrer">{config['read_pdf_label']}</a>
       <a class="rulebook-button" href="{pdf_url}" download>{config['download_pdf_label']}</a>
     </div>
-    <p class="rulebook-chapters"><a href="{first_chapter}">{config['browse_label']} →</a></p>
   </div>
 </div>
-
----
-
 '''
-        intro = format_page(pages[lang][1], lang, 2)
-        intro += '\n\n' + ('**Edition:** ' if lang == 'en' else '**Baskı:** ') + f'{version} · {published}'
-        (locale_dir / 'index.md').write_text(frontmatter(config['intro'], config['intro']) + edition_card + intro + '\n', encoding='utf-8')
-
-        for slug, title, first, last in config['chapters']:
-            body = []
-            for number in range(first, last + 1):
-                lines = pages[lang][number - 1]
-                if number == first:
-                    chapter_no = str(int(slug[:2]))
-                    lines = [line for line in lines if line not in {'CHAPTER ' + chapter_no, 'BÖLÜM ' + chapter_no} and normalized_heading(line) != normalized_heading(title)]
-                body.append(format_page(lines, lang, number))
-            content = '\n\n'.join(part for part in body if part)
-            (locale_dir / f'{slug}.md').write_text(frontmatter(title, title) + content + '\n', encoding='utf-8')
-
-        sheet = '| ' + ('Field' if lang == 'en' else 'Alan') + ' | ' + ('Details' if lang == 'en' else 'Açıklama') + ' |\n| --- | --- |\n'
-        sheet += ''.join(f'| {field} |  |\n' for field in config['sheet_fields'])
-        (locale_dir / '07-character-sheet.md').write_text(frontmatter(config['sheet'], config['sheet']) + sheet, encoding='utf-8')
-        community = f"## {config['community_title']}\n\n{config['community_text']}\n"
-        (locale_dir / '08-community.md').write_text(frontmatter(config['community'], config['community']) + community, encoding='utf-8')
+        (locale_dir / 'index.md').write_text(frontmatter(config['intro'], config['intro']) + edition_card, encoding='utf-8')
 
     VERSION_FILE.parent.mkdir(parents=True, exist_ok=True)
     data = {
