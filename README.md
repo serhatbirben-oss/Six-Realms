@@ -1,6 +1,6 @@
 # Six Realms Rulebook
 
-Astro + Starlight ile hazırlanmış, İngilizce/Türkçe PDF kitaplığı. Ana sayfada dil seçilir; dil sayfasında yalnızca kapak ve PDF’yi aç/indir seçenekleri gösterilir. Kitap metni PDF dışında sitede yayımlanmaz. Ücretsiz adres: https://serhatbirben-oss.github.io/Six-Realms/
+Astro + Starlight ile hazırlanmış, İngilizce/Türkçe PDF kitaplığı. Sade, kırmızı vurgulu ana sayfada dil seçilir; dil sayfalarında kapak, PDF’yi aç/indir ve dil seçimine geri dön bağlantıları bulunur. Kitap metni PDF dışında sitede yayımlanmaz. Ücretsiz adres: https://serhatbirben-oss.github.io/Six-Realms/
 
 ## Depo yapısı
 

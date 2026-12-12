@@ -320,19 +320,26 @@ def main() -> None:
         pdf_url = f'/Six-Realms/downloads/rulebook_{lang}.pdf'
         cover_url = f'/Six-Realms/covers/rulebook_{lang}.jpg'
         edition = 'Six Realms Rulebook' if lang == 'en' else 'Six Realms Kural Kitabı'
-        edition_card = f'''<div class="rulebook-home">
-  <a class="rulebook-home-cover" href="{pdf_url}" target="_blank" rel="noreferrer" aria-label="{config['read_pdf_label']}">
-    <img src="{cover_url}" alt="{edition} kapağı" />
-  </a>
+        back_label = '← Back to language selection' if lang == 'en' else '← DİL SEÇİMİNE DÖN'
+        edition_card = f'''<div class="edition-topbar">
+  <a class="edition-brand" href="/Six-Realms/" aria-label="Six Realms — language selection"><span class="edition-mark"></span>SIX REALMS</a>
+  <a class="edition-back" href="/Six-Realms/">{back_label}</a>
+</div>
+<section class="rulebook-home" aria-label="{edition}">
   <div class="rulebook-home-copy">
     <p class="rulebook-edition">{config['edition_label']}</p>
     <h2>{edition}</h2>
+    <p class="edition-description">{'The official tabletop role-playing game rulebook.' if lang == 'en' else 'Resmî masaüstü rol yapma oyunu kural kitabı.'}</p>
     <div class="rulebook-actions">
       <a class="rulebook-button rulebook-button-primary" href="{pdf_url}" target="_blank" rel="noreferrer">{config['read_pdf_label']}</a>
       <a class="rulebook-button" href="{pdf_url}" download>{config['download_pdf_label']}</a>
     </div>
   </div>
-</div>
+  <a class="rulebook-home-cover" href="{pdf_url}" target="_blank" rel="noreferrer" aria-label="{config['read_pdf_label']}">
+    <img src="{cover_url}" alt="{edition} kapağı" />
+  </a>
+</section>
+<footer class="edition-footer">SIX REALMS <span>·</span> {'ENGLISH EDITION' if lang == 'en' else 'TÜRKÇE BASKI'}</footer>
 '''
         (locale_dir / 'index.md').write_text(frontmatter(config['intro'], config['intro']) + edition_card, encoding='utf-8')
 
