@@ -50,6 +50,7 @@ const base = import.meta.env.BASE_URL;
     const signedInPanel = widget.querySelector('[data-account-signed-in]');
     const usernameDisplay = widget.querySelector('[data-account-username]');
     const accountLabel = widget.querySelector('.account-label');
+    const defaultAccountLabel = accountLabel ? [...accountLabel.childNodes].map((node) => node.cloneNode(true)) : [];
     const communityLink = widget.querySelector('[data-community-link]');
     const modeTabs = [...widget.querySelectorAll('[data-account-mode]')];
     const signUpForm = widget.querySelector('[data-signup-form]');
@@ -74,7 +75,10 @@ const base = import.meta.env.BASE_URL;
       forms.hidden = Boolean(user);
       signedInPanel.hidden = !user;
       usernameDisplay.textContent = username;
-      if (accountLabel) accountLabel.textContent = user ? username : translated('Hesap', 'Account');
+      if (accountLabel) {
+        if (user) accountLabel.textContent = username;
+        else accountLabel.replaceChildren(...defaultAccountLabel.map((node) => node.cloneNode(true)));
+      }
       const trigger = widget.querySelector('[data-account-open]');
       trigger.setAttribute('aria-label', user ? translated(`Hesap: ${username}`, `Account: ${username}`) : translated('Hesap aç', 'Open account panel'));
     };
