@@ -29,16 +29,12 @@ const base = import.meta.env.BASE_URL;
 
     <main class="shell community-page">
       <header class="community-heading">
-        <p class="eyebrow"><span class="lang-tr">SIX REALMS · TOPLULUK</span><span class="lang-en">SIX REALMS · COMMUNITY</span></p>
         <h1><span class="lang-tr">Altı Diyar için üret, paylaş.</span><span class="lang-en">Create for the Six Realms. Share it.</span></h1>
-        <p><span class="lang-tr">Çizimlerini, karakter tasarımlarını ve dünyadan ilham alan çalışmalarını paylaş. Siteyi misafir olarak gezebilir; paylaşım yapmak için hesap oluşturabilirsin.</span><span class="lang-en">Share illustrations, character designs, and other creations inspired by the Six Realms. Browse as a guest; create an account to post.</span></p>
       </header>
 
       <div class="community-layout">
         <section class="create-panel" aria-labelledby="create-title" data-create-panel hidden>
-          <p class="panel-kicker"><span class="lang-tr">KATKINI EKLE</span><span class="lang-en">ADD YOUR WORK</span></p>
           <h2 id="create-title"><span class="lang-tr">Yeni paylaşım</span><span class="lang-en">New post</span></h2>
-          <p class="panel-intro"><span class="lang-tr">Bir görsel yükle, kısa bir başlık ve açıklama ekle.</span><span class="lang-en">Upload an image and add a short title and description.</span></p>
           <form data-post-form>
             <label><span class="lang-tr">Başlık</span><span class="lang-en">Title</span><input name="title" maxlength="100" required placeholder="Örn. Astra’dan bir karakter" data-placeholder-tr="Örn. Astra’dan bir karakter" data-placeholder-en="e.g. A character from Astra" /></label>
             <label><span class="lang-tr">Açıklama</span><span class="lang-en">Description</span><textarea name="description" rows="4" maxlength="1200" placeholder="Çalışmandan kısaca bahset…" data-placeholder-tr="Çalışmandan kısaca bahset…" data-placeholder-en="Tell us a little about your work…"></textarea></label>
@@ -51,15 +47,14 @@ const base = import.meta.env.BASE_URL;
 
         <aside class="guest-panel" data-guest-panel>
           <span class="guest-mark" aria-hidden="true">✦</span>
-          <h2><span class="lang-tr">Topluluk herkese açık.</span><span class="lang-en">Open to everyone.</span></h2>
-          <p><span class="lang-tr">Paylaşımları hesap açmadan görebilirsin. Kendi çalışmanı eklemek için üstteki hesap simgesinden kaydol.</span><span class="lang-en">Browse posts without an account. To share your own work, sign up using the account icon above.</span></p>
+          <h2><span class="lang-tr">Misafir olarak göz at.</span><span class="lang-en">Browse as a guest.</span></h2>
+          <p><span class="lang-tr">Paylaşmak için hesap gerekir.</span><span class="lang-en">You need an account to post.</span></p>
           <button type="button" class="guest-signup" data-account-open><span class="lang-tr">Hesap oluştur</span><span class="lang-en">Create an account</span></button>
         </aside>
 
         <section class="feed-panel" aria-labelledby="feed-title">
           <div class="feed-heading">
             <div>
-              <p class="panel-kicker"><span class="lang-tr">TOPLULUK GALERİSİ</span><span class="lang-en">COMMUNITY GALLERY</span></p>
               <h2 id="feed-title"><span class="lang-tr">Son paylaşımlar</span><span class="lang-en">Latest posts</span></h2>
             </div>
             <span class="feed-count" data-feed-count>—</span>
@@ -259,17 +254,13 @@ const base = import.meta.env.BASE_URL;
   .language-toggle { min-height: 33px; padding: 5px 10px; border: 1px solid #77716c; color: #fff; background: transparent; font: 600 .65rem "Cinzel", Georgia, serif; cursor: pointer; }
   .community-page { padding-block: 58px 86px; }
   .community-heading { max-width: 830px; margin: 0 auto 34px; text-align: center; }
-  .eyebrow, .panel-kicker { margin: 0 0 12px; color: #a92730; font: 600 .62rem "Cinzel", Georgia, serif; letter-spacing: .16em; }
   .community-heading h1 { margin: 0; color: #191716; font: 600 clamp(2rem, 4vw, 3.4rem)/1.12 "Cinzel", Georgia, serif; letter-spacing: -.035em; }
-  .community-heading > p:last-child { max-width: 680px; margin: 14px auto 0; color: #625b55; font: 1rem/1.65 Georgia, "Times New Roman", serif; }
   .community-layout { display: grid; grid-template-columns: minmax(260px, .78fr) minmax(0, 1.5fr); align-items: start; gap: 22px; }
   .create-panel, .guest-panel, .feed-panel { border: 1px solid #e2ded9; background: #fff; }
   .create-panel, .guest-panel { padding: 24px; }
   .create-panel[hidden], .guest-panel[hidden] { display: none !important; }
-  .panel-kicker { margin-bottom: 7px; font-size: .57rem; }
   .create-panel h2, .guest-panel h2, .feed-heading h2 { margin: 0; color: #211f1d; font: 600 1.32rem/1.2 "Cinzel", Georgia, serif; }
-  .panel-intro, .guest-panel p { margin: 9px 0 18px; color: #706963; font: .84rem/1.55 Georgia, "Times New Roman", serif; }
-  .create-panel form { display: grid; gap: 13px; }
+  .create-panel form { display: grid; gap: 13px; margin-top: 16px; }
   .create-panel label { display: grid; gap: 6px; color: #4c4540; font: 600 .6rem "Cinzel", Georgia, serif; }
   .create-panel input:not([type="file"]), .create-panel textarea { width: 100%; padding: 10px 11px; border: 1px solid #d9d4cf; color: #272320; background: #fff; font: .9rem/1.45 Georgia, "Times New Roman", serif; resize: vertical; }
   .create-panel input:focus, .create-panel textarea:focus { outline: 2px solid rgb(169 39 48 / 15%); border-color: #a92730; }
@@ -281,11 +272,10 @@ const base = import.meta.env.BASE_URL;
   .submit-post:hover, .guest-signup:hover { background: #851f26; }
   .submit-post:disabled { opacity: .6; cursor: wait; }
   .guest-panel { position: sticky; top: 92px; }
+  .guest-panel p { margin: 9px 0 18px; color: #706963; font: .84rem/1.55 Georgia, "Times New Roman", serif; }
   .guest-mark { display: grid; width: 38px; height: 38px; place-items: center; margin-bottom: 18px; border: 1px solid #d9c7c3; border-radius: 50%; color: #a92730; font-size: 1.1rem; }
-  .guest-panel p { margin-bottom: 20px; }
   .feed-panel { min-width: 0; padding: 22px; }
   .feed-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
-  .feed-heading .panel-kicker { margin-bottom: 6px; }
   .feed-heading h2 { font-size: 1.45rem; }
   .feed-count { color: #9f242c; font: 600 .72rem "Cinzel", Georgia, serif; }
   .feed-status, .form-status { margin: 0; padding: 11px 12px; border-left: 3px solid #9f242c; color: #6b625b; background: #f7f5f3; font: .8rem/1.5 Georgia, "Times New Roman", serif; }

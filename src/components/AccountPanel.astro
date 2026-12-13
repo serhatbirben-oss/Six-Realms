@@ -10,9 +10,7 @@ const base = import.meta.env.BASE_URL;
   <dialog class="account-dialog" data-account-dialog aria-labelledby="account-title">
     <div class="account-card">
       <button class="account-close" type="button" data-account-close aria-label="Kapat" data-aria-tr="Kapat" data-aria-en="Close">×</button>
-      <p class="account-eyebrow"><span class="lang-tr">SIX REALMS · TOPLULUK</span><span class="lang-en">SIX REALMS · COMMUNITY</span></p>
-      <h2 id="account-title"><span class="lang-tr">Topluluğa katıl</span><span class="lang-en">Join the community</span></h2>
-      <p class="account-intro"><span class="lang-tr">Çizimlerini ve Altı Diyar için ürettiklerini paylaş. Ziyaretçiler siteyi hesap açmadan kullanabilir.</span><span class="lang-en">Share your art and creations for the Six Realms. You can browse the site without an account.</span></p>
+      <h2 id="account-title"><span class="lang-tr">Hesap</span><span class="lang-en">Account</span></h2>
       <div class="account-tabs" data-account-tabs role="tablist" aria-label="Hesap işlemi" data-aria-tr="Hesap işlemi" data-aria-en="Account action">
         <button type="button" role="tab" aria-selected="true" data-account-mode="signup"><span class="lang-tr">Kaydol</span><span class="lang-en">Sign up</span></button>
         <button type="button" role="tab" aria-selected="false" data-account-mode="signin"><span class="lang-tr">Giriş yap</span><span class="lang-en">Sign in</span></button>
@@ -23,13 +21,11 @@ const base = import.meta.env.BASE_URL;
           <label><span class="lang-tr">Kullanıcı adı</span><span class="lang-en">Username</span><input name="username" type="text" minlength="3" maxlength="24" autocomplete="nickname" required /></label>
           <label><span class="lang-tr">E-posta</span><span class="lang-en">Email</span><input name="email" type="email" autocomplete="email" required /></label>
           <label><span class="lang-tr">Şifre</span><span class="lang-en">Password</span><input name="password" type="password" minlength="8" autocomplete="new-password" required /></label>
-          <p class="account-hint"><span class="lang-tr">Giriş için kaydolurken kullandığın e-posta gerekir.</span><span class="lang-en">Use your sign-up email to sign in.</span></p>
           <button class="account-submit" type="submit"><span class="lang-tr">Hesap oluştur</span><span class="lang-en">Create account</span></button>
         </form>
         <form data-signin-form hidden>
           <label><span class="lang-tr">E-posta</span><span class="lang-en">Email</span><input name="email" type="email" autocomplete="email" required /></label>
           <label><span class="lang-tr">Şifre</span><span class="lang-en">Password</span><input name="password" type="password" autocomplete="current-password" required /></label>
-          <p class="account-hint"><span class="lang-tr">Kullanıcı adın herkese açık profil adın olur; giriş e-posta ile yapılır.</span><span class="lang-en">Your username is your public profile name; sign in with email.</span></p>
           <button class="account-submit" type="submit"><span class="lang-tr">Giriş yap</span><span class="lang-en">Sign in</span></button>
         </form>
       </div>
@@ -173,10 +169,8 @@ const base = import.meta.env.BASE_URL;
   .account-dialog::backdrop { background: rgb(11 10 10 / 68%); backdrop-filter: blur(3px); }
   .account-card { position: relative; padding: 32px clamp(22px, 6vw, 38px) 34px; }
   .account-close { position: absolute; top: 12px; right: 14px; width: 32px; height: 32px; border: 1px solid #d7d1cb; color: #4c4540; background: transparent; font-size: 1.25rem; cursor: pointer; }
-  .account-eyebrow { margin: 0 0 10px; color: #a92730; font: 600 .61rem "Cinzel", Georgia, serif; letter-spacing: .15em; }
   .account-card h2 { margin: 0; color: #1b1918; font: 600 clamp(1.45rem, 7vw, 2rem)/1.15 "Cinzel", Georgia, serif; }
-  .account-intro { margin: 12px 0 20px; color: #6b645e; font: .9rem/1.55 Georgia, "Times New Roman", serif; }
-  .account-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 17px; border-bottom: 1px solid #ddd7d1; }
+  .account-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; margin-bottom: 17px; border-bottom: 1px solid #ddd7d1; }
   .account-tabs button { padding: 10px; border: 0; border-bottom: 2px solid transparent; color: #766e67; background: transparent; font: 600 .67rem "Cinzel", Georgia, serif; cursor: pointer; }
   .account-tabs button[aria-selected="true"] { border-bottom-color: #a92730; color: #8f222a; }
   .account-forms form { display: grid; gap: 12px; }
@@ -184,7 +178,6 @@ const base = import.meta.env.BASE_URL;
   .account-forms label { display: grid; gap: 6px; color: #453e39; font: 600 .65rem "Cinzel", Georgia, serif; }
   .account-forms input { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #d7d1cb; border-radius: 0; outline: none; color: #211f1d; background: #fff; font: .92rem Georgia, "Times New Roman", serif; }
   .account-forms input:focus { border-color: #a92730; box-shadow: 0 0 0 2px rgb(169 39 48 / 12%); }
-  .account-hint { margin: -3px 0 0; color: #7a726c; font: .73rem/1.45 Georgia, "Times New Roman", serif; }
   .account-submit, .account-community-cta { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; padding: 10px 15px; border: 1px solid #a92730; color: #fff; background: #a92730; font: 600 .67rem "Cinzel", Georgia, serif; text-decoration: none; cursor: pointer; }
   .account-submit:hover, .account-community-cta:hover { background: #851f26; }
   .account-submit:disabled { opacity: .56; cursor: not-allowed; }
