@@ -70,8 +70,15 @@ def main() -> None:
     old_version = str(previous.get('version', ''))
     if pdf_version:
         version = pdf_version
-        if old_version and changed and version == old_version:
-            version = bump_patch(version)
+        if old_version:
+            embedded_parts = tuple(int(part) for part in pdf_version.split('.'))
+            old_parts = tuple(int(part) for part in old_version.split('.'))
+            embedded_parts += (0,) * (3 - len(embedded_parts))
+            old_parts += (0,) * (3 - len(old_parts))
+            if changed and embedded_parts <= old_parts:
+                version = bump_patch(old_version)
+            elif embedded_parts <= old_parts:
+                version = old_version
     elif old_version:
         version = bump_patch(old_version) if changed or args.force_bump else old_version
     else:
