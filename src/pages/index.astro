@@ -147,27 +147,8 @@ const editions = [
       <section class="hero-band" aria-labelledby="welcome-title">
         <div class="shell hero">
         <figure class="hero-art">
-          <img id="hero-art-image" alt="" width="1100" height="1178" fetchpriority="high" />
-          <figcaption class="art-credit"><span class="lang-tr" data-hero-caption-tr></span><span class="lang-en" data-hero-caption-en></span></figcaption>
-          <script is:inline>
-            (() => {
-              const base = '/Six-Realms/images/';
-              const artworks = [
-                { file: 'hero-elf-ranger.jpg', width: 1100, height: 1378, altTr: 'Fennor Gaelwen’in çizdiği elf okçu ve yaratık illüstrasyonu.', altEn: 'An illustration of an elf ranger and creature by Fennor Gaelwen.', captionTr: 'Elf okçu · Fennor Gaelwen', captionEn: 'Elf Ranger · Fennor Gaelwen' },
-                { file: 'hero-elf-bard.jpg', width: 1100, height: 1198, altTr: 'Lavta çalan bir elf ozanın siyah beyaz çizimi.', altEn: 'A black-and-white drawing of an elf bard playing a lute.', captionTr: 'Elf ozan', captionEn: 'Elf Bard' },
-              ];
-              const artwork = artworks[Math.floor(Math.random() * artworks.length)];
-              const image = document.getElementById('hero-art-image');
-              image.src = base + artwork.file;
-              image.width = artwork.width;
-              image.height = artwork.height;
-              image.alt = document.documentElement.dataset.siteLanguage === 'en' ? artwork.altEn : artwork.altTr;
-              image.dataset.altTr = artwork.altTr;
-              image.dataset.altEn = artwork.altEn;
-              document.querySelector('[data-hero-caption-tr]').textContent = artwork.captionTr;
-              document.querySelector('[data-hero-caption-en]').textContent = artwork.captionEn;
-            })();
-          </script>
+          <img src={`${base}/images/hero-elf-ranger.jpg`} alt="Fennor Gaelwen’in çizdiği elf okçu ve yaratık illüstrasyonu." data-alt-tr="Fennor Gaelwen’in çizdiği elf okçu ve yaratık illüstrasyonu." data-alt-en="An illustration of an elf ranger and creature by Fennor Gaelwen." width="1100" height="1378" fetchpriority="high" />
+          <figcaption class="art-credit"><span class="lang-tr">Elf okçu · Fennor Gaelwen</span><span class="lang-en">Elf Ranger · Fennor Gaelwen</span></figcaption>
         </figure>
         <div class="hero-copy">
           <p class="eyebrow"><span class="lang-tr">SIX REALMS · MASAÜSTÜ RYO</span><span class="lang-en">SIX REALMS · TABLETOP ROLE-PLAYING GAME</span></p>
