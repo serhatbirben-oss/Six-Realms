@@ -40,11 +40,11 @@ const supporters = [
         <button class="language-toggle" type="button" data-site-language-toggle aria-label="Switch site language to English">English</button>
       </div>
     </header>
-    <main class="stage" aria-label="Six Realms film sonu jeneriği">
+    <main class="stage" aria-label="Künye ve katkıda bulunanlar" data-aria-tr="Künye ve katkıda bulunanlar" data-aria-en="Credits and contributors">
       <div class="fade fade-top" aria-hidden="true"></div>
       <div class="fade fade-bottom" aria-hidden="true"></div>
       <div class="credits-roll">
-        <p class="overline"><span class="lang-tr">SIX REALMS · KÜNYE VE TEŞEKKÜRLER</span><span class="lang-en">SIX REALMS · CREDITS &amp; THANKS</span></p>
+        <p class="overline"><span class="lang-tr">KÜNYE VE TEŞEKKÜRLER</span><span class="lang-en">CREDITS &amp; THANKS</span></p>
         <h1><span class="lang-tr">Bu dünya birlikte kuruldu.</span><span class="lang-en">Built together.</span></h1>
         <p class="thanks"><span class="lang-tr">Emeği geçen herkese teşekkürler.</span><span class="lang-en">Thank you to everyone who helped shape Six Realms.</span></p>
         <div class="separator" aria-hidden="true"></div>
@@ -55,7 +55,6 @@ const supporters = [
         <div class="names">
           {supporters.map((name) => <p class="name">{name}</p>)}
         </div>
-        <p class="endmark">SIX REALMS</p>
       </div>
     </main>
   </body>
@@ -86,7 +85,6 @@ const supporters = [
   .name { margin: 0; color: #f5f1eb; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.35rem, 3.4vw, 2rem); font-weight: 500; letter-spacing: .02em; }
   .thanks { margin: 22px 0 8px; color: #d9a1a2; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; }
   .thanks-en { margin: 0; color: #aaa39d; font-size: .92rem; }
-  .endmark { margin: 54px 0 0; color: #fff; font-size: .76rem; font-weight: 800; letter-spacing: .3em; }
   .fade { position: absolute; z-index: 1; right: 0; left: 0; height: 16vh; pointer-events: none; }
   .fade-top { top: 0; background: linear-gradient(#101112 4%, transparent); }
   .fade-bottom { bottom: 0; background: linear-gradient(transparent, #101112 96%); }
