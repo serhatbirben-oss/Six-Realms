@@ -48,35 +48,8 @@ const editions = [
       .hero-band { background: #fff; }
       .hero { display: grid; min-height: min(760px, calc(100svh - 76px)); grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); align-content: center; align-items: center; gap: clamp(34px, 6vw, 80px); padding-block: 52px 62px; }
       .hero-art { display: flex; min-height: 480px; flex-direction: column; align-items: center; justify-content: center; margin: 0; }
-      .artwork-stage { position: relative; width: min(100%, 447px); aspect-ratio: 1100 / 1378; isolation: isolate; }
+      .artwork-stage { width: min(100%, 447px); aspect-ratio: 1100 / 1378; }
       .artwork-stage > img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-      .encounter-callout { position: absolute; z-index: 4; top: 5%; right: 1%; display: grid; justify-items: center; gap: 4px; max-width: 49%; padding: 7px 10px; border: 1px solid rgb(255 255 255 / 30%); border-left: 3px solid #a92730; color: #fff; background: rgb(21 21 21 / 94%); box-shadow: 0 8px 22px rgb(0 0 0 / 16%); text-align: center; white-space: nowrap; opacity: 0; pointer-events: none; transform: translateY(7px); }
-      .encounter-kicker { color: #e9b9b8; font: 600 .48rem "Cinzel", Georgia, serif; letter-spacing: .16em; }
-      .encounter-callout strong { font: 600 .72rem "Cinzel", Georgia, serif; line-height: 1.2; }
-      .notice-glint { position: absolute; z-index: 3; top: 81%; left: 67%; width: 15px; aspect-ratio: 1; border-radius: 50%; background: #ffe7a8; box-shadow: 0 0 9px 4px rgb(255 231 168 / 72%); opacity: 0; pointer-events: none; }
-      .aim-reticle { position: absolute; z-index: 5; top: 78%; left: 64%; width: 42px; aspect-ratio: 1; border: 1px solid rgb(169 39 48 / 85%); border-radius: 50%; opacity: 0; pointer-events: none; transform: scale(.65); }
-      .aim-reticle::before, .aim-reticle::after { position: absolute; top: 50%; left: 50%; width: 44px; height: 1px; background: rgb(169 39 48 / 70%); content: ""; transform: translate(-50%, -50%); }
-      .aim-reticle::after { width: 1px; height: 44px; }
-      .arrow-shot { position: absolute; z-index: 6; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-      .arrow-shot marker path { fill: #a92730; }
-      .arrow-trail { fill: none; stroke: #a92730; stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 1px 3px rgb(255 255 255 / 95%)); stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
-      .ash-burst { position: absolute; z-index: 2; top: 69%; left: 47%; width: 48%; height: 29%; opacity: 0; pointer-events: none; transform: scale(.72); }
-      .ash-burst span { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: #b7afa6; opacity: 0; }
-      .ash-burst span:nth-child(1) { --ash-x: -25px; --ash-y: -29px; }
-      .ash-burst span:nth-child(2) { --ash-x: 18px; --ash-y: -36px; width: 5px; height: 5px; }
-      .ash-burst span:nth-child(3) { --ash-x: 35px; --ash-y: -8px; width: 4px; height: 4px; }
-      .ash-burst span:nth-child(4) { --ash-x: 22px; --ash-y: 28px; }
-      .ash-burst span:nth-child(5) { --ash-x: -18px; --ash-y: 35px; width: 5px; height: 5px; }
-      .ash-burst span:nth-child(6) { --ash-x: -37px; --ash-y: 10px; width: 4px; height: 4px; }
-      .ash-burst span:nth-child(7) { --ash-x: -8px; --ash-y: -44px; width: 3px; height: 3px; }
-      .ash-burst span:nth-child(8) { --ash-x: 42px; --ash-y: 20px; width: 3px; height: 3px; }
-      .encounter-active .encounter-callout { animation: callout-arrive 7.2s ease both; }
-      .encounter-active .notice-glint { animation: notice-glow 7.2s ease both; }
-      .encounter-active .aim-reticle { animation: aim-lock 7.2s ease both; }
-      .encounter-active .arrow-trail { animation: arrow-release 7.2s ease both; }
-      .encounter-active .ash-burst { animation: ash-cloud 7.2s ease both; }
-      .encounter-active .ash-burst span { animation: ash-drift 7.2s ease-out both; }
-      .encounter-active .ash-burst span:nth-child(2n) { animation-delay: .04s; }
       .art-credit { margin-top: 9px; color: #8a837d; font-size: .68rem; text-align: center; }
       .art-credit a { color: #77645f; text-decoration: underline; text-underline-offset: 2px; }
       .hero-copy { max-width: 650px; }
@@ -114,46 +87,6 @@ const editions = [
       .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
       .credits-link { color: #7d252b; font-weight: 700; text-decoration: none; }
       .credits-link:hover, .credits-link:focus-visible { color: #a92730; text-decoration: underline; text-underline-offset: 3px; }
-      @keyframes callout-arrive {
-        0%, 7% { opacity: 0; transform: translateY(-7px); }
-        13%, 72% { opacity: 1; transform: translateY(0); }
-        88%, 100% { opacity: 0; transform: translateY(-4px); }
-      }
-      @keyframes callout-arrive {
-        0%, 12% { opacity: 0; transform: translateY(7px); }
-        17%, 31% { opacity: 1; transform: translateY(0); }
-        36%, 100% { opacity: 0; transform: translateY(-4px); }
-      }
-      @keyframes notice-glow {
-        0%, 13%, 100% { opacity: 0; }
-        17%, 29% { opacity: 1; }
-        33% { opacity: .4; }
-      }
-      @keyframes aim-lock {
-        0%, 19% { opacity: 0; transform: scale(.65); }
-        23%, 34% { opacity: .92; transform: scale(1); }
-        39%, 100% { opacity: 0; transform: scale(1.12); }
-      }
-      @keyframes arrow-release {
-        0%, 33% { opacity: 0; stroke-dashoffset: 1; }
-        35% { opacity: .95; }
-        38% { opacity: .95; stroke-dashoffset: 0; }
-        40%, 100% { opacity: 0; stroke-dashoffset: 0; }
-      }
-      @keyframes ash-cloud {
-        0%, 37% { opacity: 0; transform: scale(.72); }
-        42% { opacity: 1; transform: scale(.92); }
-        50% { opacity: .9; transform: scale(1); }
-        70%, 100% { opacity: 0; transform: scale(1.2); }
-      }
-      @keyframes ash-drift {
-        0%, 38% { opacity: 0; transform: translate(-50%, -50%) scale(.35); }
-        45% { opacity: .76; }
-        71%, 100% { opacity: 0; transform: translate(calc(-50% + var(--ash-x)), calc(-50% + var(--ash-y))) scale(1.2); }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .encounter-callout, .notice-glint, .aim-reticle, .arrow-shot, .ash-burst { display: none !important; }
-      }
       @media (max-width: 900px) { .edition-grid { grid-template-columns: 1fr; } .edition-card { grid-template-columns: 155px 1fr; } }
       @media (max-width: 700px) {
         .shell { width: min(100% - 36px, 560px); }
@@ -213,26 +146,9 @@ const editions = [
     <main>
       <section class="hero-band" aria-labelledby="welcome-title">
         <div class="shell hero">
-        <figure class="hero-art" data-encounter-scene>
+        <figure class="hero-art">
           <div class="artwork-stage">
             <img src={`${base}/images/hero-elf-ranger.jpg`} alt="Fennor Gaelwen’in çizdiği elf okçu ve yaratık illüstrasyonu." data-alt-tr="Fennor Gaelwen’in çizdiği elf okçu ve yaratık illüstrasyonu." data-alt-en="An illustration of an elf ranger and creature by Fennor Gaelwen." width="1100" height="1378" fetchpriority="high" />
-            <div class="encounter-callout" aria-hidden="true">
-              <span class="encounter-kicker"><span class="lang-tr">KARŞILAŞMA</span><span class="lang-en">ENCOUNTER</span></span>
-              <strong><span class="lang-tr">Bilinmeyen yaratık</span><span class="lang-en">Unknown creature</span></strong>
-            </div>
-            <span class="notice-glint" aria-hidden="true"></span>
-            <span class="aim-reticle" aria-hidden="true"></span>
-            <svg class="arrow-shot" viewBox="0 0 1100 1378" aria-hidden="true" focusable="false">
-              <defs>
-                <marker id="hero-arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-                  <path d="M 0 0 L 10 5 L 0 10 z" />
-                </marker>
-              </defs>
-              <path class="arrow-trail" d="M 620 770 Q 655 900 700 1080" pathLength="1" marker-end="url(#hero-arrowhead)" />
-            </svg>
-            <div class="ash-burst" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
           </div>
           <figcaption class="art-credit"><span class="lang-tr">Elf okçu · Fennor Gaelwen</span><span class="lang-en">Elf Ranger · Fennor Gaelwen</span></figcaption>
         </figure>
@@ -300,35 +216,5 @@ const editions = [
     </main>
     <div class="bottom-rule" aria-hidden="true"></div>
     <footer><div class="shell footer-inner"><span>© 2026 DM C.K.B. · Six Realms</span><a class="credits-link" href={`${base}/credits/`}><span class="lang-tr">Künye</span><span class="lang-en">Credits</span></a></div></footer>
-    <script is:inline>
-      (() => {
-        const scene = document.querySelector('[data-encounter-scene]');
-        if (!scene || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        let encounterTimer;
-        let resetTimer;
-        const scheduleEncounter = (minDelay, delayRange) => {
-          encounterTimer = window.setTimeout(() => {
-            if (document.hidden) return;
-            scene.classList.add('encounter-active');
-            resetTimer = window.setTimeout(() => {
-              scene.classList.remove('encounter-active');
-              scheduleEncounter(22000, 16000);
-            }, 7200);
-          }, minDelay + Math.random() * delayRange);
-        };
-
-        scheduleEncounter(5000, 7000);
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden) {
-            window.clearTimeout(encounterTimer);
-            window.clearTimeout(resetTimer);
-            scene.classList.remove('encounter-active');
-          } else {
-            scheduleEncounter(5000, 7000);
-          }
-        });
-      })();
-    </script>
   </body>
 </html>
