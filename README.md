@@ -1,6 +1,6 @@
 # Six Realms Rulebook
 
-A bilingual rulebook site built with Astro. The interface defaults to Turkish, with a one-tap English/Türkçe switch that persists across pages. Visitors can open the original English or Turkish PDF in-browser or download it. The scrolling homepage also features the community QR and contributor credits; it contains no online book text, search, or documentation sidebar.
+A bilingual rulebook site built with Astro. The interface defaults to Turkish, with a one-tap English/Türkçe switch that persists across pages. Visitors can open the original English or Turkish rulebook PDF in-browser or download it, and the homepage also links the supplementary “DM’den Seçmeler” PDF. The scrolling homepage features the community QR and contributor credits; it contains no online rulebook text, search, or documentation sidebar.
 
 Live site: <https://serhatbirben-oss.github.io/Six-Realms/>
 

@@ -74,6 +74,10 @@ const editions = [
       .edition-card { display: grid; grid-template-columns: minmax(125px, 170px) minmax(0, 1fr); align-items: center; gap: 22px; min-width: 0; padding: 22px; border: 1px solid #e5e1dd; background: #fbfaf9; }
       .edition-cover { display: block; padding: 8px; background: #fff; box-shadow: 0 8px 22px rgb(32 27 22 / 12%); }
       .edition-cover img { display: block; width: 100%; height: auto; }
+      .edition-card-resource { grid-column: 1 / -1; grid-template-columns: minmax(110px, 150px) minmax(0, 1fr); }
+      .resource-cover { display: flex; min-height: 200px; flex-direction: column; justify-content: space-between; padding: 15px 13px; border: 1px solid #3c292a; color: #fff; background: linear-gradient(145deg, #2d2422, #171616 70%); box-shadow: 0 8px 22px rgb(32 27 22 / 12%); }
+      .resource-cover-brand, .resource-cover-type { color: #dfc9c3; font-size: .54rem; font-weight: 800; letter-spacing: .16em; }
+      .resource-cover-title { padding-block: 18px; border-block: 1px solid #a92730; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.1rem, 2.2vw, 1.55rem); line-height: 1.12; }
       .edition-label { margin: 0 0 10px; color: #a92730; font-size: .68rem; font-weight: 800; letter-spacing: .15em; }
       .edition-card h3 { margin: 0; color: #211f1d; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.35rem, 2.3vw, 1.8rem); font-weight: 600; line-height: 1.12; }
       .edition-description { margin: 12px 0 18px; color: #706963; font-size: .82rem; line-height: 1.55; }
@@ -121,6 +125,9 @@ const editions = [
         .main-nav a { font-size: .64rem; }
         .language-toggle { padding: 5px 7px; font-size: .64rem; }
         .edition-card { grid-template-columns: 94px minmax(0, 1fr); gap: 14px; padding: 14px; }
+        .edition-card-resource { grid-template-columns: 94px minmax(0, 1fr); }
+        .resource-cover { min-height: 150px; padding: 10px 8px; }
+        .resource-cover-title { padding-block: 10px; font-size: .9rem; }
         .edition-cover { padding: 5px; }
         .edition-actions { display: grid; grid-template-columns: 1fr; }
         .edition-actions .button { min-height: 38px; }
@@ -192,6 +199,22 @@ const editions = [
                 </article>
               );
             })}
+            <article class="edition-card edition-card-resource">
+              <div class="resource-cover" aria-hidden="true">
+                <span class="resource-cover-brand">SIX REALMS</span>
+                <span class="resource-cover-title"><span class="lang-tr">DM’den<br />Seçmeler</span><span class="lang-en">GM’s<br />Selections</span></span>
+                <span class="resource-cover-type"><span class="lang-tr">PDF · EK KAYNAK</span><span class="lang-en">PDF · EXTRA READING</span></span>
+              </div>
+              <div class="edition-copy">
+                <p class="edition-label"><span class="lang-tr">EK KAYNAK</span><span class="lang-en">ADDITIONAL RESOURCE</span></p>
+                <h3><span class="lang-tr">DM’den Seçmeler</span><span class="lang-en">GM’s Selections</span></h3>
+                <p class="edition-description"><span class="lang-tr">DM’den Seçmeler PDF dosyasını tarayıcıda açın veya indirin.</span><span class="lang-en">Open the GM’s Selections PDF in your browser or download it.</span></p>
+                <div class="edition-actions">
+                  <a class="button button-primary" href={`${base}/downloads/dmden_secmeler.pdf`} target="_blank" rel="noreferrer"><span class="lang-tr">Çevrimiçi oku</span><span class="lang-en">Read online</span></a>
+                  <a class="button" href={`${base}/downloads/dmden_secmeler.pdf`} download><span class="lang-tr">PDF’yi indir</span><span class="lang-en">Download PDF</span></a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
