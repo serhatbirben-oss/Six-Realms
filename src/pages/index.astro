@@ -46,6 +46,7 @@ const editions = [
       .language-toggle { min-height: 36px; padding: 7px 12px; border: 1px solid #77716c; border-radius: 2px; color: #fff; background: transparent; font: inherit; font-size: .76rem; font-weight: 700; cursor: pointer; }
       .language-toggle:hover, .language-toggle:focus-visible { border-color: #e2b5b6; background: rgb(255 255 255 / 8%); }
       html[data-site-language='tr'] .lang-en, html[data-site-language='en'] .lang-tr { display: none !important; }
+      .hero-band { background: #fff; }
       .hero { display: grid; min-height: min(760px, calc(100svh - 76px)); grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); align-content: center; align-items: center; gap: clamp(34px, 6vw, 80px); padding-block: 52px 62px; }
       .hero-art { display: flex; min-height: 480px; flex-direction: column; align-items: center; justify-content: center; margin: 0; }
       .hero-art img { display: block; width: min(100%, 500px); max-height: 560px; object-fit: contain; mix-blend-mode: multiply; }
@@ -143,7 +144,8 @@ const editions = [
       </div>
     </header>
     <main>
-      <section class="shell hero" aria-labelledby="welcome-title">
+      <section class="hero-band" aria-labelledby="welcome-title">
+        <div class="shell hero">
         <figure class="hero-art">
           <img src={`${base}/images/hero-elf-ranger.jpg`} alt="Fennor Gaelwen’in çizdiği elf okçu ve yaratık illüstrasyonu." data-alt-tr="Fennor Gaelwen’in çizdiği elf okçu ve yaratık illüstrasyonu." data-alt-en="An illustration of an elf ranger and creature by Fennor Gaelwen." width="1100" height="1378" fetchpriority="high" />
           <figcaption class="art-credit"><span class="lang-tr">Çizim: Fennor Gaelwen · Elf Ranger · Kaynak: Reddit / r/DnD</span><span class="lang-en">Art: Fennor Gaelwen · Elf Ranger · Source: Reddit / r/DnD</span></figcaption>
@@ -158,6 +160,7 @@ const editions = [
             <a class="button" href={`${base}/tr/`}>Türkçe Baskı</a>
           </div>
           <a class="scroll-link" href="#editions"><span class="lang-tr">Kural kitaplarını keşfet</span><span class="lang-en">Discover the rulebooks</span><span aria-hidden="true">↓</span></a>
+        </div>
         </div>
       </section>
 
