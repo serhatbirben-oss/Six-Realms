@@ -1,6 +1,4 @@
 ---
-import AccountPanel from '../../components/AccountPanel.astro';
-
 const base = import.meta.env.BASE_URL;
 const supporters = [
   'Ertuğrul Birben',
@@ -40,7 +38,6 @@ const supporters = [
       <div class="header-actions">
         <a class="back" href={`${base}/`}><span class="lang-tr">← Ana sayfaya dön</span><span class="lang-en">← Back to home</span></a>
         <button class="language-toggle" type="button" data-site-language-toggle aria-label="Switch site language to English">English</button>
-        <AccountPanel />
       </div>
     </header>
     <main class="stage" aria-label="Six Realms film sonu jeneriği">
