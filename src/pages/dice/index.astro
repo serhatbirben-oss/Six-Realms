@@ -56,7 +56,7 @@ const base = import.meta.env.BASE_URL;
 
         <div class="mode-row" data-mode-row>
           <span class="field-label"><span class="lang-tr">Atış türü</span><span class="lang-en">Roll mode</span></span>
-          <div class="mode-options" role="group" aria-label="D20 atış türü" data-aria-tr="D20 atış türü" data-aria-en="D20 roll mode">
+          <div class="mode-options" role="group" aria-label="Atış türü" data-aria-tr="Atış türü" data-aria-en="Roll mode">
             <button type="button" class="mode-choice is-active" data-mode="normal" aria-pressed="true"><span class="lang-tr">Normal</span><span class="lang-en">Normal</span></button>
             <button type="button" class="mode-choice" data-mode="advantage" aria-pressed="false"><span class="lang-tr">Avantaj</span><span class="lang-en">Advantage</span></button>
             <button type="button" class="mode-choice" data-mode="disadvantage" aria-pressed="false"><span class="lang-tr">Dezavantaj</span><span class="lang-en">Disadvantage</span></button>
@@ -99,7 +99,7 @@ const base = import.meta.env.BASE_URL;
             button.classList.toggle('is-active', selected);
             button.setAttribute('aria-pressed', String(selected));
           });
-          modeRow.hidden = sides !== 20;
+          modeRow.hidden = false;
           modifierValue.textContent = `${modifier >= 0 ? '+' : ''}${modifier}`;
           formula.textContent = `d${sides} ${modifier > 0 ? `+ ${modifier}` : modifier < 0 ? `− ${Math.abs(modifier)}` : ''}`.trim();
           rollButton.querySelector('.lang-tr').textContent = `${sides === 6 ? 'D6' : 'D20'} zar at`;
@@ -108,7 +108,6 @@ const base = import.meta.env.BASE_URL;
 
         dieButtons.forEach((button) => button.addEventListener('click', () => {
           sides = Number(button.dataset.die);
-          if (sides === 6) mode = 'normal';
           modeButtons.forEach((item) => {
             const selected = item.dataset.mode === mode;
             item.classList.toggle('is-active', selected);
@@ -138,7 +137,7 @@ const base = import.meta.env.BASE_URL;
         rollButton.addEventListener('click', () => {
           const first = Math.floor(Math.random() * sides) + 1;
           const rolls = [first];
-          if (sides === 20 && mode !== 'normal') rolls.push(Math.floor(Math.random() * sides) + 1);
+          if (mode !== 'normal') rolls.push(Math.floor(Math.random() * sides) + 1);
           const kept = mode === 'advantage' ? Math.max(...rolls) : mode === 'disadvantage' ? Math.min(...rolls) : first;
           const total = kept + modifier;
           const modifierText = modifier === 0 ? '' : ` ${modifier > 0 ? '+' : '−'} ${Math.abs(modifier)}`;
