@@ -160,6 +160,8 @@ const base = import.meta.env.BASE_URL;
 </script>
 
 <style>
+  :global(html[data-site-language='tr']) .account-widget .lang-en,
+  :global(html[data-site-language='en']) .account-widget .lang-tr { display: none !important; }
   .account-widget { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; gap: 14px; }
   .account-trigger { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 8px; padding: 5px 9px; border: 1px solid #77716c; color: #fff; background: transparent; font: 600 .66rem "Cinzel", Georgia, serif; cursor: pointer; }
   .account-trigger:hover, .account-trigger:focus-visible { border-color: #e2b5b6; background: rgb(255 255 255 / 8%); }
