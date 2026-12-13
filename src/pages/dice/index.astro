@@ -1,0 +1,262 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="tr" data-site-language="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151515" />
+    <meta name="description" data-description-tr="Six Realms zar atma aracı: D6, D20, artı-eksi değiştiriciler, avantaj ve dezavantaj." data-description-en="Six Realms dice roller: D6, D20, modifiers, advantage and disadvantage." content="Six Realms zar atma aracı: D6, D20, artı-eksi değiştiriciler, avantaj ve dezavantaj." />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <title data-title-tr="Zarlar · Six Realms" data-title-en="Dice · Six Realms">Zarlar · Six Realms</title>
+    <script is:inline src="/Six-Realms/language-preference.js"></script>
+  </head>
+  <body class="dice-body">
+    <header class="masthead">
+      <div class="topbar">
+        <a class="brand" href={`${base}/`}><span class="mark" aria-hidden="true"></span><span>SIX REALMS</span></a>
+        <nav class="main-nav" aria-label="Ana gezinme" data-aria-tr="Ana gezinme" data-aria-en="Site navigation">
+          <a href={`${base}/`}><span class="lang-tr">Ana sayfa</span><span class="lang-en">Home</span></a>
+          <a class="active" href={`${base}/dice/`} aria-current="page"><span class="lang-tr">Zarlar</span><span class="lang-en">Dice</span></a>
+          <button class="language-toggle" type="button" data-site-language-toggle aria-label="Switch site language to English">English</button>
+        </nav>
+      </div>
+    </header>
+    <main class="dice-main">
+      <section class="dice-panel" aria-labelledby="dice-title">
+        <header class="panel-heading">
+          <p class="eyebrow"><span class="lang-tr">SIX REALMS · ZAR ATMA</span><span class="lang-en">SIX REALMS · DICE ROLLER</span></p>
+          <h1 id="dice-title"><span class="lang-tr">Zarlar</span><span class="lang-en">Dice</span></h1>
+          <p class="intro"><span class="lang-tr">Zarını seç, değiştiricini ayarla ve atışını yap.</span><span class="lang-en">Choose your die, set a modifier, and roll.</span></p>
+        </header>
+
+        <div class="die-options" role="group" aria-label="Zar seçimi" data-aria-tr="Zar seçimi" data-aria-en="Choose a die">
+          <button class="die-choice" type="button" data-die="6" aria-pressed="false" data-aria-tr="D6 zarını seç" data-aria-en="Select a D6 die">
+            <span class="die-face die-face-six" aria-hidden="true">6</span>
+            <span class="die-copy"><strong>D6</strong><small><span class="lang-tr">Altı yüzlü</span><span class="lang-en">Six-sided</span></small></span>
+          </button>
+          <button class="die-choice is-active" type="button" data-die="20" aria-pressed="true" data-aria-tr="D20 zarını seç" data-aria-en="Select a D20 die">
+            <span class="die-face die-face-twenty" aria-hidden="true">20</span>
+            <span class="die-copy"><strong>D20</strong><small><span class="lang-tr">Yirmi yüzlü</span><span class="lang-en">Twenty-sided</span></small></span>
+          </button>
+        </div>
+
+        <div class="modifier-row">
+          <div class="modifier-label">
+            <span class="field-label"><span class="lang-tr">Değiştirici</span><span class="lang-en">Modifier</span></span>
+            <span class="formula" data-formula>d20</span>
+          </div>
+          <div class="stepper" role="group" aria-label="Artı eksi değiştirici" data-aria-tr="Artı eksi değiştirici" data-aria-en="Plus or minus modifier">
+            <button class="step-button" type="button" data-modifier-step="-1" aria-label="Değiştiriciyi azalt" data-aria-tr="Değiştiriciyi azalt" data-aria-en="Decrease modifier">−</button>
+            <output class="modifier-value" data-modifier-value aria-live="polite">+0</output>
+            <button class="step-button" type="button" data-modifier-step="1" aria-label="Değiştiriciyi artır" data-aria-tr="Değiştiriciyi artır" data-aria-en="Increase modifier">+</button>
+          </div>
+        </div>
+
+        <div class="mode-row" data-mode-row>
+          <span class="field-label"><span class="lang-tr">Atış türü</span><span class="lang-en">Roll mode</span></span>
+          <div class="mode-options" role="group" aria-label="D20 atış türü" data-aria-tr="D20 atış türü" data-aria-en="D20 roll mode">
+            <button type="button" class="mode-choice is-active" data-mode="normal" aria-pressed="true"><span class="lang-tr">Normal</span><span class="lang-en">Normal</span></button>
+            <button type="button" class="mode-choice" data-mode="advantage" aria-pressed="false"><span class="lang-tr">Avantaj</span><span class="lang-en">Advantage</span></button>
+            <button type="button" class="mode-choice" data-mode="disadvantage" aria-pressed="false"><span class="lang-tr">Dezavantaj</span><span class="lang-en">Disadvantage</span></button>
+          </div>
+        </div>
+
+        <button class="roll-button" type="button" data-roll>
+          <span class="roll-glyph" aria-hidden="true">↻</span>
+          <span><span class="lang-tr">Zar at</span><span class="lang-en">Roll</span></span>
+        </button>
+
+        <section class="result-panel" aria-live="polite" aria-atomic="true" aria-label="Atış sonucu" data-aria-tr="Atış sonucu" data-aria-en="Roll result">
+          <div class="result-copy">
+            <span class="result-label"><span class="lang-tr">SONUÇ</span><span class="lang-en">RESULT</span></span>
+            <p class="result-detail" data-result-detail><span class="lang-tr">Atışını bekliyor</span><span class="lang-en">Ready when you are</span></p>
+          </div>
+          <output class="result-number" data-result-number>—</output>
+        </section>
+      </section>
+    </main>
+
+    <script is:inline>
+      (() => {
+        const dieButtons = [...document.querySelectorAll('[data-die]')];
+        const modeButtons = [...document.querySelectorAll('[data-mode]')];
+        const modifierValue = document.querySelector('[data-modifier-value]');
+        const formula = document.querySelector('[data-formula]');
+        const modeRow = document.querySelector('[data-mode-row]');
+        const resultNumber = document.querySelector('[data-result-number]');
+        const resultDetail = document.querySelector('[data-result-detail]');
+        const rollButton = document.querySelector('[data-roll]');
+        let sides = 20;
+        let modifier = 0;
+        let mode = 'normal';
+
+        const text = (tr, en) => document.documentElement.dataset.siteLanguage === 'en' ? en : tr;
+        const update = () => {
+          dieButtons.forEach((button) => {
+            const selected = Number(button.dataset.die) === sides;
+            button.classList.toggle('is-active', selected);
+            button.setAttribute('aria-pressed', String(selected));
+          });
+          modeRow.hidden = sides !== 20;
+          modifierValue.textContent = `${modifier >= 0 ? '+' : ''}${modifier}`;
+          formula.textContent = `d${sides} ${modifier > 0 ? `+ ${modifier}` : modifier < 0 ? `− ${Math.abs(modifier)}` : ''}`.trim();
+          rollButton.querySelector('.lang-tr').textContent = `${sides === 6 ? 'D6' : 'D20'} zar at`;
+          rollButton.querySelector('.lang-en').textContent = `Roll ${sides === 6 ? 'D6' : 'D20'}`;
+        };
+
+        dieButtons.forEach((button) => button.addEventListener('click', () => {
+          sides = Number(button.dataset.die);
+          if (sides === 6) mode = 'normal';
+          modeButtons.forEach((item) => {
+            const selected = item.dataset.mode === mode;
+            item.classList.toggle('is-active', selected);
+            item.setAttribute('aria-pressed', String(selected));
+          });
+          update();
+        }));
+
+        modeButtons.forEach((button) => button.addEventListener('click', () => {
+          mode = button.dataset.mode;
+          modeButtons.forEach((item) => {
+            const selected = item === button;
+            item.classList.toggle('is-active', selected);
+            item.setAttribute('aria-pressed', String(selected));
+          });
+        }));
+
+        document.querySelectorAll('[data-modifier-step]').forEach((button) => button.addEventListener('click', () => {
+          modifier = Math.max(-20, Math.min(20, modifier + Number(button.dataset.modifierStep)));
+          update();
+        }));
+
+        document.querySelectorAll('[data-aria-tr][data-aria-en]').forEach((element) => {
+          element.setAttribute('aria-label', element.dataset[document.documentElement.dataset.siteLanguage === 'en' ? 'ariaEn' : 'ariaTr']);
+        });
+
+        rollButton.addEventListener('click', () => {
+          const first = Math.floor(Math.random() * sides) + 1;
+          const rolls = [first];
+          if (sides === 20 && mode !== 'normal') rolls.push(Math.floor(Math.random() * sides) + 1);
+          const kept = mode === 'advantage' ? Math.max(...rolls) : mode === 'disadvantage' ? Math.min(...rolls) : first;
+          const total = kept + modifier;
+          const modifierText = modifier === 0 ? '' : ` ${modifier > 0 ? '+' : '−'} ${Math.abs(modifier)}`;
+          resultNumber.textContent = String(total);
+          if (rolls.length === 2) {
+            const modeText = mode === 'advantage'
+              ? text(`Avantaj · yüksek olan ${kept} alındı`, `Advantage · kept higher ${kept}`)
+              : text(`Dezavantaj · düşük olan ${kept} alındı`, `Disadvantage · kept lower ${kept}`);
+            resultDetail.textContent = `${rolls[0]} / ${rolls[1]}  ·  ${modeText}${modifierText}`;
+          } else {
+            resultDetail.textContent = `${text(`D${sides} sonucu`, `D${sides} roll`)}: ${first}${modifierText}`;
+          }
+          const resultPanel = document.querySelector('.result-panel');
+          resultPanel.classList.remove('is-rolling');
+          void resultPanel.offsetWidth;
+          resultPanel.classList.add('is-rolling');
+        });
+
+        update();
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html), :global(body.dice-body) { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #f1f0ee; }
+  :global(body.dice-body) { color: #211f1d; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  :global(html[data-site-language='tr'] .lang-en), :global(html[data-site-language='en'] .lang-tr) { display: none !important; }
+  .masthead { height: 70px; color: #fff; background: #151515; border-bottom: 4px solid #a92730; }
+  .topbar { display: flex; width: min(100% - 40px, 1120px); height: 100%; align-items: center; justify-content: space-between; gap: 18px; margin-inline: auto; }
+  .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 11px; color: #fff; font-size: .82rem; font-weight: 800; letter-spacing: .17em; text-decoration: none; }
+  .mark { width: 12px; height: 12px; transform: rotate(45deg); border: 1px solid #e2b5b6; background: #a92730; }
+  .main-nav { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 28px); }
+  .main-nav a { color: #e4dfdc; font-size: .8rem; text-decoration: none; }
+  .main-nav a:hover, .main-nav a:focus-visible, .main-nav a.active { color: #fff; }
+  .main-nav a.active { text-decoration: underline; text-decoration-color: #d74b54; text-underline-offset: 7px; }
+  .language-toggle { min-height: 34px; padding: 6px 11px; border: 1px solid #77716c; border-radius: 2px; color: #fff; background: transparent; font: inherit; font-size: .72rem; font-weight: 700; cursor: pointer; }
+  .language-toggle:hover, .language-toggle:focus-visible { border-color: #e2b5b6; background: rgb(255 255 255 / 8%); }
+  .dice-main { display: grid; height: calc(100svh - 70px); place-items: center; padding: clamp(12px, 2.5vh, 26px) 18px; }
+  .dice-panel { width: min(100%, 720px); padding: clamp(18px, 3.2vh, 28px) clamp(18px, 4vw, 38px); border: 1px solid #e1dedb; background: #fff; box-shadow: 0 18px 46px rgb(30 25 21 / 8%); }
+  .panel-heading { margin-bottom: 18px; text-align: center; }
+  .eyebrow { margin: 0 0 7px; color: #a92730; font-size: .64rem; font-weight: 800; letter-spacing: .2em; }
+  h1 { margin: 0; color: #171615; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 2.65rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.05; }
+  .intro { margin: 8px 0 0; color: #706963; font-size: .88rem; }
+  .die-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .die-choice { display: flex; min-width: 0; min-height: 76px; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid #e1dedb; color: #292522; background: #fbfaf9; text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+  .die-choice:hover { border-color: #c79a9a; transform: translateY(-1px); }
+  .die-choice.is-active { border-color: #a92730; background: #fffafa; box-shadow: inset 0 0 0 1px #a92730; }
+  .die-face { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; color: #8f222a; background: #f5e9e8; font-size: .85rem; font-weight: 800; }
+  .die-face-six { border: 1px solid #cda6a4; border-radius: 9px; transform: rotate(0deg); }
+  .die-face-twenty { border: 1px solid #cda6a4; clip-path: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); }
+  .die-copy { display: grid; gap: 3px; }
+  .die-copy strong { font-size: .92rem; letter-spacing: .08em; }
+  .die-copy small { color: #77716c; font-size: .72rem; }
+  .modifier-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding: 13px 0; border-bottom: 1px solid #eeebe8; }
+  .modifier-label { display: grid; gap: 3px; }
+  .field-label { color: #4c4743; font-size: .78rem; font-weight: 700; }
+  .formula { color: #87807a; font-size: .72rem; font-variant-numeric: tabular-nums; }
+  .stepper { display: flex; height: 38px; align-items: center; border: 1px solid #ded9d4; }
+  .step-button { width: 38px; height: 36px; border: 0; color: #672026; background: #f8f6f4; font-size: 1.2rem; cursor: pointer; }
+  .step-button:hover, .step-button:focus-visible { background: #f0e4e2; }
+  .modifier-value { min-width: 52px; color: #201d1b; font-size: .88rem; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+  .mode-row { display: grid; gap: 8px; margin-top: 14px; }
+  .mode-row[hidden] { display: none; }
+  .mode-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px; background: #f4f2f0; }
+  .mode-choice { min-height: 36px; padding: 7px 8px; border: 1px solid transparent; color: #6d6660; background: transparent; font: inherit; font-size: .74rem; font-weight: 700; cursor: pointer; }
+  .mode-choice.is-active { border-color: #e1ddda; color: #342c29; background: #fff; box-shadow: 0 1px 3px rgb(20 18 16 / 7%); }
+  .roll-button { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 10px; margin-top: 16px; border: 1px solid #a92730; color: #fff; background: #a92730; font: inherit; font-size: .88rem; font-weight: 800; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+  .roll-button:hover, .roll-button:focus-visible { background: #851f26; }
+  .roll-button:active { transform: translateY(1px); }
+  .roll-glyph { font-size: 1.25rem; font-weight: 400; line-height: 1; }
+  .result-panel { display: flex; min-height: 92px; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; padding: 14px 18px; border: 1px solid #e6e2de; background: #faf9f8; }
+  .result-label { color: #a92730; font-size: .61rem; font-weight: 800; letter-spacing: .18em; }
+  .result-detail { margin: 4px 0 0; color: #77716c; font-size: .75rem; line-height: 1.4; }
+  .result-number { color: #171615; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 5vw, 3.1rem); font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1; }
+  .result-panel.is-rolling .result-number { animation: result-pop .24s ease-out; }
+  @keyframes result-pop { from { opacity: .35; transform: translateY(5px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @media (max-width: 520px) {
+    .masthead { height: 64px; }
+    .topbar { width: calc(100% - 24px); gap: 10px; }
+    .brand { gap: 8px; font-size: .7rem; }
+    .mark { width: 10px; height: 10px; }
+    .main-nav { gap: 10px; }
+    .main-nav a { font-size: .68rem; }
+    .language-toggle { min-height: 31px; padding: 5px 7px; font-size: .65rem; }
+    .dice-main { height: calc(100svh - 64px); padding: 10px 12px; }
+    .dice-panel { padding: 17px 16px; }
+    .panel-heading { margin-bottom: 13px; }
+    .die-options { gap: 8px; }
+    .die-choice { min-height: 66px; gap: 9px; padding: 9px; }
+    .die-face { width: 36px; height: 36px; }
+    .mode-options { gap: 3px; padding: 3px; }
+    .mode-choice { padding-inline: 3px; font-size: .68rem; }
+    .result-panel { min-height: 78px; padding: 11px 13px; }
+  }
+  @media (max-width: 360px) {
+    .topbar { width: calc(100% - 20px); gap: 6px; }
+    .brand { font-size: .63rem; }
+    .main-nav { gap: 7px; }
+    .main-nav a { font-size: .62rem; }
+    .language-toggle { padding-inline: 5px; font-size: .61rem; }
+    .dice-panel { padding: 14px 12px; }
+    .die-choice { gap: 7px; padding: 7px; }
+    .die-copy small { font-size: .65rem; }
+  }
+  @media (max-height: 650px) {
+    .dice-main { padding-block: 8px; }
+    .dice-panel { padding-block: 13px; }
+    .panel-heading { margin-bottom: 9px; }
+    .eyebrow { margin-bottom: 4px; }
+    .intro { margin-top: 5px; }
+    .die-choice { min-height: 62px; }
+    .modifier-row { margin-top: 10px; padding-block: 9px; }
+    .mode-row { gap: 5px; margin-top: 9px; }
+    .mode-choice { min-height: 32px; }
+    .roll-button { min-height: 42px; margin-top: 10px; }
+    .result-panel { min-height: 70px; margin-top: 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+</style>

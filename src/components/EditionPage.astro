@@ -37,6 +37,7 @@ const coverUrl = `${base}/covers/rulebook_${lang}.jpg`;
           <span class="mark" aria-hidden="true"></span><span>SIX REALMS</span>
         </a>
         <div class="header-actions">
+          <a class="back dice-link" href={`${base}/dice/`}><span class="lang-tr">Zarlar</span><span class="lang-en">Dice</span></a>
           <a class="back" href={`${base}/`}><span class="lang-tr">← Ana sayfaya dön</span><span class="lang-en">← Back to home</span></a>
           <button class="language-toggle" type="button" data-site-language-toggle aria-label="Switch site language to English">English</button>
         </div>
@@ -96,6 +97,7 @@ const coverUrl = `${base}/covers/rulebook_${lang}.jpg`;
     .shell { width: min(100% - 32px, 540px); }
     .topbar { min-height: 66px; }
     .header-actions { gap: 10px; }
+    .back:not(.dice-link) { display: none; }
     .edition { grid-template-columns: 1fr; gap: 34px; min-height: auto; padding-block: 42px 38px; }
     .cover { order: 0; width: min(78%, 320px); padding: 12px; }
     .copy { order: 1; }
