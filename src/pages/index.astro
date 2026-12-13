@@ -52,6 +52,8 @@ const editions = [
       .art-credit { margin-top: 9px; color: #8a837d; font-size: .68rem; text-align: center; }
       .art-credit a { color: #77645f; text-decoration: underline; text-underline-offset: 2px; }
       .hero-copy { max-width: 650px; }
+      .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; color: #9f242c; font-family: "Cinzel", Georgia, serif; font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+      .eyebrow::before { width: 30px; height: 2px; flex: 0 0 auto; background: #a92730; content: ""; }
       h1 { max-width: 650px; margin: 0; color: #181716; font-family: "Cinzel", Georgia, serif; font-size: clamp(2.8rem, 5.6vw, 5.1rem); font-weight: 600; letter-spacing: -.055em; line-height: 1.04; }
       .intro { max-width: 550px; margin: 23px 0 0; color: #55504c; font-size: 1.04rem; line-height: 1.75; }
       .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -97,6 +99,7 @@ const editions = [
         .hero-art { min-height: 0; }
         .hero-art img { width: min(78%, 290px); max-height: 350px; }
         .hero-copy { margin-inline: auto; text-align: center; }
+        .hero-copy .eyebrow { justify-content: center; }
         h1 { margin-inline: auto; font-size: clamp(2.55rem, 9.6vw, 4rem); }
         .intro { margin-inline: auto; }
         .hero-actions { justify-content: center; }
@@ -147,8 +150,9 @@ const editions = [
           <figcaption class="art-credit"><span class="lang-tr">Elf okçu · Fennor Gaelwen</span><span class="lang-en">Elf Ranger · Fennor Gaelwen</span></figcaption>
         </figure>
         <div class="hero-copy">
+          <p class="eyebrow"><span class="lang-tr">FANTASY RYO</span><span class="lang-en">FANTASY RPG</span></p>
           <h1 id="welcome-title"><span class="lang-tr">Altı Diyara Hoş Geldin.</span><span class="lang-en">Enter the Six Realms.</span></h1>
-          <p class="intro"><span class="lang-tr">Kadim güçler, zor seçimler ve birlikte yaşanan maceralar.</span><span class="lang-en">Ancient powers, hard choices, and adventures shared.</span></p>
+          <p class="intro"><span class="lang-tr">Altı diyardan oluşan çok boyutlu karanlık fantezi evreninde, ortaçağ atmosferini, yükselip çöken medeniyetleri ve tekinsiz tehlikeleri keşfet. Karakterini oluştur, seçimlerini yap ve hikâyeni masada yaşa.</span><span class="lang-en">A tabletop role-playing game set in a multidimensional dark-fantasy universe of six realms. Explore a medieval world of rising and falling civilizations, ancient secrets, and uncanny dangers; build a character and shape your story at the table.</span></p>
           <div class="hero-actions">
             <a class="button button-primary" href={`${base}/en/`}><span class="lang-tr">İngilizce Baskı</span><span class="lang-en">English Edition</span></a>
             <a class="button" href={`${base}/tr/`}><span class="lang-tr">Türkçe Baskı</span><span class="lang-en">Turkish Edition</span></a>
