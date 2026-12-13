@@ -4,7 +4,7 @@ A bilingual rulebook site built with Astro. The interface defaults to Turkish, w
 
 Live site: <https://serhatbirben-oss.github.io/Six-Realms/>
 
-Homepage illustration: Fennor Gaelwen, *Elf Ranger*, credited in the supplied image to Reddit / r/DnD.
+The homepage randomly displays one of three supplied fantasy illustrations. The existing *Elf Ranger* artwork is credited in the supplied image to Fennor Gaelwen / Reddit / r/DnD.
 
 ## Structure
 
