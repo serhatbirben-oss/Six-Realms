@@ -1,0 +1,328 @@
+---
+import AccountPanel from '../../components/AccountPanel.astro';
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="tr" data-site-language="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151515" />
+    <meta name="description" data-description-tr="Six Realms topluluğunda Altı Diyar için çizim ve tasarımları paylaş." data-description-en="Share your Six Realms art and designs with the community." content="Six Realms topluluğunda Altı Diyar için çizim ve tasarımları paylaş." />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="stylesheet" href={`${base}/fonts/site-fonts.css`} />
+    <title data-title-tr="Topluluk · Six Realms" data-title-en="Community · Six Realms">Topluluk · Six Realms</title>
+    <script is:inline src="/Six-Realms/language-preference.js"></script>
+  </head>
+  <body class="community-body">
+    <header class="masthead">
+      <div class="shell topbar">
+        <a class="brand" href={`${base}/`}><span class="mark" aria-hidden="true"></span><span>SIX REALMS</span></a>
+        <nav class="main-nav" aria-label="Ana gezinme" data-aria-tr="Ana gezinme" data-aria-en="Site navigation">
+          <a href={`${base}/`}><span class="lang-tr">Ana sayfa</span><span class="lang-en">Home</span></a>
+          <a href={`${base}/dice/`}><span class="lang-tr">Zarlar</span><span class="lang-en">Dice</span></a>
+          <button class="language-toggle" type="button" data-site-language-toggle aria-label="Switch site language to English">English</button>
+        </nav>
+        <AccountPanel />
+      </div>
+    </header>
+
+    <main class="shell community-page">
+      <header class="community-heading">
+        <p class="eyebrow"><span class="lang-tr">SIX REALMS · TOPLULUK</span><span class="lang-en">SIX REALMS · COMMUNITY</span></p>
+        <h1><span class="lang-tr">Altı Diyar için üret, paylaş.</span><span class="lang-en">Create for the Six Realms. Share it.</span></h1>
+        <p><span class="lang-tr">Çizimlerini, karakter tasarımlarını ve dünyadan ilham alan çalışmalarını paylaş. Siteyi misafir olarak gezebilir; paylaşım yapmak için hesap oluşturabilirsin.</span><span class="lang-en">Share illustrations, character designs, and other creations inspired by the Six Realms. Browse as a guest; create an account to post.</span></p>
+      </header>
+
+      <div class="community-layout">
+        <section class="create-panel" aria-labelledby="create-title" data-create-panel hidden>
+          <p class="panel-kicker"><span class="lang-tr">KATKINI EKLE</span><span class="lang-en">ADD YOUR WORK</span></p>
+          <h2 id="create-title"><span class="lang-tr">Yeni paylaşım</span><span class="lang-en">New post</span></h2>
+          <p class="panel-intro"><span class="lang-tr">Bir görsel yükle, kısa bir başlık ve açıklama ekle.</span><span class="lang-en">Upload an image and add a short title and description.</span></p>
+          <form data-post-form>
+            <label><span class="lang-tr">Başlık</span><span class="lang-en">Title</span><input name="title" maxlength="100" required placeholder="Örn. Astra’dan bir karakter" data-placeholder-tr="Örn. Astra’dan bir karakter" data-placeholder-en="e.g. A character from Astra" /></label>
+            <label><span class="lang-tr">Açıklama</span><span class="lang-en">Description</span><textarea name="description" rows="4" maxlength="1200" placeholder="Çalışmandan kısaca bahset…" data-placeholder-tr="Çalışmandan kısaca bahset…" data-placeholder-en="Tell us a little about your work…"></textarea></label>
+            <label class="file-label"><span class="lang-tr">Çizim veya tasarım (PNG, JPEG, WebP · en fazla 8 MB)</span><span class="lang-en">Artwork or design (PNG, JPEG, WebP · up to 8 MB)</span><input name="image" type="file" accept="image/png,image/jpeg,image/webp" required /></label>
+            <div class="image-preview" data-image-preview hidden><img alt="Önizleme" data-preview-image /><span data-preview-name></span></div>
+            <p class="form-status" data-form-status role="status" aria-live="polite" hidden></p>
+            <button class="submit-post" type="submit"><span class="lang-tr">Toplulukta paylaş</span><span class="lang-en">Share with the community</span></button>
+          </form>
+        </section>
+
+        <aside class="guest-panel" data-guest-panel>
+          <span class="guest-mark" aria-hidden="true">✦</span>
+          <h2><span class="lang-tr">Topluluk herkese açık.</span><span class="lang-en">Open to everyone.</span></h2>
+          <p><span class="lang-tr">Paylaşımları hesap açmadan görebilirsin. Kendi çalışmanı eklemek için üstteki hesap simgesinden kaydol.</span><span class="lang-en">Browse posts without an account. To share your own work, sign up using the account icon above.</span></p>
+          <button type="button" class="guest-signup" data-account-open><span class="lang-tr">Hesap oluştur</span><span class="lang-en">Create an account</span></button>
+        </aside>
+
+        <section class="feed-panel" aria-labelledby="feed-title">
+          <div class="feed-heading">
+            <div>
+              <p class="panel-kicker"><span class="lang-tr">TOPLULUK GALERİSİ</span><span class="lang-en">COMMUNITY GALLERY</span></p>
+              <h2 id="feed-title"><span class="lang-tr">Son paylaşımlar</span><span class="lang-en">Latest posts</span></h2>
+            </div>
+            <span class="feed-count" data-feed-count>—</span>
+          </div>
+          <p class="feed-status" data-feed-status role="status" aria-live="polite"><span class="lang-tr">Paylaşımlar yükleniyor…</span><span class="lang-en">Loading posts…</span></p>
+          <div class="post-grid" data-post-grid></div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
+
+<script>
+  import { hasSupabaseConfig, supabase } from '../../lib/supabase';
+
+  const feedStatus = document.querySelector('[data-feed-status]');
+  const postGrid = document.querySelector('[data-post-grid]');
+  const feedCount = document.querySelector('[data-feed-count]');
+  const createPanel = document.querySelector('[data-create-panel]');
+  const guestPanel = document.querySelector('[data-guest-panel]');
+  const postForm = document.querySelector('[data-post-form]');
+  const formStatus = document.querySelector('[data-form-status]');
+  const preview = document.querySelector('[data-image-preview]');
+  const previewImage = document.querySelector('[data-preview-image]');
+  const previewName = document.querySelector('[data-preview-name]');
+  const t = (tr, en) => document.documentElement.dataset.siteLanguage === 'en' ? en : tr;
+  let currentUser = null;
+
+  const setFeedMessage = (tr, en, error = false) => {
+    feedStatus.textContent = t(tr, en);
+    feedStatus.dataset.error = String(error);
+    feedStatus.hidden = false;
+  };
+  const setFormMessage = (tr, en, error = false) => {
+    formStatus.textContent = t(tr, en);
+    formStatus.dataset.error = String(error);
+    formStatus.hidden = false;
+  };
+  const setUser = (user) => {
+    currentUser = user;
+    createPanel.hidden = !user;
+    guestPanel.hidden = Boolean(user);
+  };
+
+  function renderPost(post) {
+    const card = document.createElement('article');
+    card.className = 'post-card';
+    const image = document.createElement('img');
+    image.className = 'post-image';
+    image.src = supabase.storage.from('community-art').getPublicUrl(post.image_path).data.publicUrl;
+    image.alt = post.title;
+    image.loading = 'lazy';
+    const content = document.createElement('div');
+    content.className = 'post-content';
+    const meta = document.createElement('div');
+    meta.className = 'post-meta';
+    const author = document.createElement('span');
+    author.textContent = post.username;
+    const date = document.createElement('time');
+    date.dateTime = post.created_at;
+    date.textContent = new Intl.DateTimeFormat(document.documentElement.lang === 'en' ? 'en' : 'tr', { dateStyle: 'medium' }).format(new Date(post.created_at));
+    meta.append(author, date);
+    const title = document.createElement('h3');
+    title.textContent = post.title;
+    content.append(meta, title);
+    if (post.description) {
+      const description = document.createElement('p');
+      description.textContent = post.description;
+      content.append(description);
+    }
+    card.append(image, content);
+    if (currentUser?.id === post.user_id) {
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'delete-post';
+      remove.textContent = t('Paylaşımı sil', 'Delete post');
+      remove.addEventListener('click', async () => {
+        if (!confirm(t('Bu paylaşımı silmek istiyor musun?', 'Delete this post?'))) return;
+        const { error: postError } = await supabase.from('community_posts').delete().eq('id', post.id);
+        if (postError) {
+          setFeedMessage('Paylaşım silinemedi. Tekrar dene.', 'Could not delete the post. Please try again.', true);
+          return;
+        }
+        await supabase.storage.from('community-art').remove([post.image_path]);
+        await loadPosts();
+      });
+      content.append(remove);
+    }
+    return card;
+  }
+
+  async function loadPosts() {
+    if (!supabase) return;
+    setFeedMessage('Paylaşımlar yükleniyor…', 'Loading posts…');
+    const { data, error } = await supabase.from('community_posts')
+      .select('id,user_id,username,title,description,image_path,created_at')
+      .order('created_at', { ascending: false });
+    if (error) {
+      console.error(error);
+      postGrid.replaceChildren();
+      feedCount.textContent = '—';
+      setFeedMessage('Topluluk verisi henüz kurulmamış veya yüklenemedi.', 'The community database is not set up yet or could not be loaded.', true);
+      return;
+    }
+    postGrid.replaceChildren(...data.map(renderPost));
+    feedCount.textContent = String(data.length).padStart(2, '0');
+    if (data.length) feedStatus.hidden = true;
+    else setFeedMessage('Henüz paylaşım yok. İlk çalışmayı sen ekle.', 'No posts yet. Be the first to share your work.');
+  }
+
+  if (!hasSupabaseConfig || !supabase) {
+    setFeedMessage('Topluluk servisi henüz bağlanmadı. Kurulum tamamlanınca paylaşımlar burada görünecek.', 'The community service is not connected yet. Posts will appear here once setup is complete.', true);
+    createPanel.hidden = true;
+    guestPanel.hidden = false;
+  } else {
+    const { data: { session } } = await supabase.auth.getSession();
+    setUser(session?.user ?? null);
+    supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setUser(nextSession?.user ?? null);
+      loadPosts();
+    });
+    supabase.channel('six-realms-community-feed')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'community_posts' }, () => loadPosts())
+      .subscribe();
+    await loadPosts();
+  }
+
+  const imageInput = postForm.querySelector('input[name="image"]');
+  imageInput.addEventListener('change', () => {
+    const file = imageInput.files?.[0];
+    if (!file) {
+      preview.hidden = true;
+      return;
+    }
+    previewImage.src = URL.createObjectURL(file);
+    previewName.textContent = file.name;
+    preview.hidden = false;
+  });
+
+  postForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!supabase || !currentUser) {
+      setFormMessage('Paylaşmak için önce hesap oluşturup giriş yap.', 'Create an account and sign in before posting.', true);
+      return;
+    }
+    const formData = new FormData(postForm);
+    const file = formData.get('image');
+    const title = String(formData.get('title') ?? '').trim();
+    const description = String(formData.get('description') ?? '').trim();
+    const validTypes = ['image/png', 'image/jpeg', 'image/webp'];
+    if (!(file instanceof File) || !validTypes.includes(file.type) || file.size > 8 * 1024 * 1024) {
+      setFormMessage('PNG, JPEG veya WebP görseli seç; dosya en fazla 8 MB olabilir.', 'Choose a PNG, JPEG, or WebP image no larger than 8 MB.', true);
+      return;
+    }
+    const submit = postForm.querySelector('[type="submit"]');
+    submit.disabled = true;
+    setFormMessage('Görsel yükleniyor…', 'Uploading image…');
+    const extension = file.type === 'image/jpeg' ? 'jpg' : file.type.split('/')[1];
+    const imagePath = `${currentUser.id}/${crypto.randomUUID()}.${extension}`;
+    const { error: uploadError } = await supabase.storage.from('community-art').upload(imagePath, file, { contentType: file.type, upsert: false });
+    if (uploadError) {
+      console.error(uploadError);
+      submit.disabled = false;
+      setFormMessage('Görsel yüklenemedi. Tekrar dene.', 'Image upload failed. Please try again.', true);
+      return;
+    }
+    const username = currentUser.user_metadata?.username || currentUser.email?.split('@')[0] || 'Six Realms member';
+    const { error: insertError } = await supabase.from('community_posts').insert({ user_id: currentUser.id, username, title, description, image_path: imagePath });
+    if (insertError) {
+      console.error(insertError);
+      await supabase.storage.from('community-art').remove([imagePath]);
+      submit.disabled = false;
+      setFormMessage('Paylaşım kaydedilemedi. Tekrar dene.', 'Could not save the post. Please try again.', true);
+      return;
+    }
+    postForm.reset();
+    preview.hidden = true;
+    submit.disabled = false;
+    setFormMessage('Paylaşımın herkese açık topluluk galerisine eklendi.', 'Your post is now in the public community gallery.', false);
+    await loadPosts();
+  });
+</script>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(html) { background: #f1f0ee; }
+  :global(body.community-body) { min-height: 100vh; margin: 0; color: #282421; background: #f1f0ee; font-family: Georgia, "Times New Roman", serif; }
+  :global(html[data-site-language='tr'] .lang-en), :global(html[data-site-language='en'] .lang-tr) { display: none !important; }
+  .shell { width: min(100% - 48px, 1160px); margin-inline: auto; }
+  .masthead { position: sticky; z-index: 20; top: 0; height: 72px; border-bottom: 4px solid #a92730; color: #fff; background: #151515; }
+  .topbar { display: flex; width: min(100% - 48px, 1160px); height: 100%; align-items: center; justify-content: space-between; gap: 16px; margin-inline: auto; }
+  .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 10px; color: #fff; font: 600 .78rem "Cinzel", Georgia, serif; letter-spacing: .14em; text-decoration: none; }
+  .mark { width: 12px; height: 12px; transform: rotate(45deg); border: 1px solid #d8a2a2; background: #a92730; }
+  .main-nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 26px); }
+  .main-nav a { color: #e5dfdb; font: 600 .66rem "Cinzel", Georgia, serif; text-decoration: none; }
+  .main-nav a:hover { color: #fff; text-decoration: underline; text-decoration-color: #d74b54; text-underline-offset: 5px; }
+  .language-toggle { min-height: 33px; padding: 5px 10px; border: 1px solid #77716c; color: #fff; background: transparent; font: 600 .65rem "Cinzel", Georgia, serif; cursor: pointer; }
+  .community-page { padding-block: 58px 86px; }
+  .community-heading { max-width: 830px; margin: 0 auto 34px; text-align: center; }
+  .eyebrow, .panel-kicker { margin: 0 0 12px; color: #a92730; font: 600 .62rem "Cinzel", Georgia, serif; letter-spacing: .16em; }
+  .community-heading h1 { margin: 0; color: #191716; font: 600 clamp(2rem, 4vw, 3.4rem)/1.12 "Cinzel", Georgia, serif; letter-spacing: -.035em; }
+  .community-heading > p:last-child { max-width: 680px; margin: 14px auto 0; color: #625b55; font: 1rem/1.65 Georgia, "Times New Roman", serif; }
+  .community-layout { display: grid; grid-template-columns: minmax(260px, .78fr) minmax(0, 1.5fr); align-items: start; gap: 22px; }
+  .create-panel, .guest-panel, .feed-panel { border: 1px solid #e2ded9; background: #fff; }
+  .create-panel, .guest-panel { padding: 24px; }
+  .create-panel[hidden], .guest-panel[hidden] { display: none !important; }
+  .panel-kicker { margin-bottom: 7px; font-size: .57rem; }
+  .create-panel h2, .guest-panel h2, .feed-heading h2 { margin: 0; color: #211f1d; font: 600 1.32rem/1.2 "Cinzel", Georgia, serif; }
+  .panel-intro, .guest-panel p { margin: 9px 0 18px; color: #706963; font: .84rem/1.55 Georgia, "Times New Roman", serif; }
+  .create-panel form { display: grid; gap: 13px; }
+  .create-panel label { display: grid; gap: 6px; color: #4c4540; font: 600 .6rem "Cinzel", Georgia, serif; }
+  .create-panel input:not([type="file"]), .create-panel textarea { width: 100%; padding: 10px 11px; border: 1px solid #d9d4cf; color: #272320; background: #fff; font: .9rem/1.45 Georgia, "Times New Roman", serif; resize: vertical; }
+  .create-panel input:focus, .create-panel textarea:focus { outline: 2px solid rgb(169 39 48 / 15%); border-color: #a92730; }
+  .create-panel .file-label input { padding: 8px; border: 1px dashed #c9c1ba; background: #faf9f8; font: .7rem system-ui, sans-serif; }
+  .image-preview { display: grid; gap: 7px; color: #77716c; font: .72rem Georgia, serif; }
+  .image-preview[hidden] { display: none !important; }
+  .image-preview img { display: block; width: 100%; max-height: 220px; object-fit: contain; background: #f1f0ee; }
+  .submit-post, .guest-signup { min-height: 43px; padding: 10px 13px; border: 1px solid #a92730; color: #fff; background: #a92730; font: 600 .62rem "Cinzel", Georgia, serif; cursor: pointer; }
+  .submit-post:hover, .guest-signup:hover { background: #851f26; }
+  .submit-post:disabled { opacity: .6; cursor: wait; }
+  .guest-panel { position: sticky; top: 92px; }
+  .guest-mark { display: grid; width: 38px; height: 38px; place-items: center; margin-bottom: 18px; border: 1px solid #d9c7c3; border-radius: 50%; color: #a92730; font-size: 1.1rem; }
+  .guest-panel p { margin-bottom: 20px; }
+  .feed-panel { min-width: 0; padding: 22px; }
+  .feed-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .feed-heading .panel-kicker { margin-bottom: 6px; }
+  .feed-heading h2 { font-size: 1.45rem; }
+  .feed-count { color: #9f242c; font: 600 .72rem "Cinzel", Georgia, serif; }
+  .feed-status, .form-status { margin: 0; padding: 11px 12px; border-left: 3px solid #9f242c; color: #6b625b; background: #f7f5f3; font: .8rem/1.5 Georgia, "Times New Roman", serif; }
+  .feed-status[data-error="true"], .form-status[data-error="true"] { border-left-color: #a92730; color: #7c272c; }
+  .feed-status[hidden], .form-status[hidden] { display: none !important; }
+  .post-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .post-card { min-width: 0; overflow: hidden; border: 1px solid #e9e5e1; background: #fbfaf9; }
+  .post-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #f1f0ee; }
+  .post-content { padding: 13px 14px 14px; }
+  .post-meta { display: flex; justify-content: space-between; gap: 8px; color: #8b837c; font: .66rem Georgia, serif; }
+  .post-meta span { overflow: hidden; color: #8a252d; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+  .post-content h3 { margin: 8px 0 0; color: #24201d; font: 600 1rem/1.3 "Cinzel", Georgia, serif; overflow-wrap: anywhere; }
+  .post-content p { margin: 8px 0 0; color: #706963; font: .8rem/1.5 Georgia, "Times New Roman", serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .delete-post { margin-top: 12px; padding: 6px 0; border: 0; color: #8a252d; background: transparent; font: 600 .58rem "Cinzel", Georgia, serif; cursor: pointer; }
+  @media (max-width: 820px) {
+    .shell, .topbar { width: min(100% - 32px, 680px); }
+    .masthead { height: 66px; }
+    .main-nav { gap: 10px; }
+    .community-layout { grid-template-columns: 1fr; }
+    .guest-panel { position: static; }
+    .create-panel { order: 0; }
+    .guest-panel { order: 0; }
+    .feed-panel { order: 1; }
+  }
+  @media (max-width: 520px) {
+    .shell, .topbar { width: calc(100% - 24px); }
+    .topbar { gap: 8px; }
+    .brand { gap: 7px; font-size: .68rem; }
+    .mark { width: 10px; height: 10px; }
+    .main-nav { gap: 8px; }
+    .main-nav a { font-size: .57rem; }
+    .language-toggle { min-height: 30px; padding: 4px 6px; font-size: .58rem; }
+    .community-page { padding-block: 36px 60px; }
+    .community-heading { margin-bottom: 22px; }
+    .community-heading h1 { font-size: clamp(1.7rem, 8vw, 2.5rem); }
+    .community-heading > p:last-child { font-size: .9rem; }
+    .create-panel, .guest-panel, .feed-panel { padding: 17px; }
+    .post-grid { grid-template-columns: 1fr; }
+  }
+</style>

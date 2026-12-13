@@ -1,4 +1,6 @@
 ---
+import AccountPanel from '../components/AccountPanel.astro';
+
 const base = import.meta.env.BASE_URL;
 const editions = [
   {
@@ -125,8 +127,10 @@ const editions = [
       @media (max-width: 420px) {
         .shell { width: min(100% - 28px, 380px); }
         .masthead { height: 64px; }
+        .topbar { gap: 7px; }
         .main-nav { gap: 6px; }
         .main-nav a { font-size: .64rem; }
+        .main-nav a[href="#community"], .main-nav a[href$="/credits/"] { display: none; }
         .language-toggle { padding: 5px 7px; font-size: .64rem; }
         .edition-card { grid-template-columns: 94px minmax(0, 1fr); gap: 14px; padding: 14px; }
         .edition-cover { padding: 5px; }
@@ -146,10 +150,11 @@ const editions = [
         <nav class="main-nav" aria-label="Ana gezinme" data-aria-tr="Ana gezinme" data-aria-en="Site navigation">
           <a href={`${base}/dice/`}><span class="lang-tr">Zarlar</span><span class="lang-en">Dice</span></a>
           <a href="#editions"><span class="lang-tr">Kitaplar</span><span class="lang-en">Rulebooks</span></a>
-          <a href="#community"><span class="lang-tr">Topluluk</span><span class="lang-en">Community</span></a>
+          <a href="#community"><span class="lang-tr">WhatsApp</span><span class="lang-en">WhatsApp</span></a>
           <a href={`${base}/credits/`}><span class="lang-tr">Künye</span><span class="lang-en">Credits</span></a>
           <button class="language-toggle" type="button" data-site-language-toggle aria-label="Switch site language to English">English</button>
         </nav>
+        <AccountPanel />
       </div>
     </header>
     <main>

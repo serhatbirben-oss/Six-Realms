@@ -29,6 +29,9 @@
     if (supported.has(value)) saved = value;
   } catch {}
   applyLanguage(saved);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => applyLanguage(document.documentElement.dataset.siteLanguage), { once: true });
+  }
 
   document.addEventListener('click', (event) => {
     const toggle = event.target.closest('[data-site-language-toggle]');

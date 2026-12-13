@@ -1,0 +1,205 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<div class="account-widget" data-account-widget>
+  <a class="community-member-link" href={`${base}/community/`} data-community-link hidden><span class="lang-tr">Topluluk</span><span class="lang-en">Community</span></a>
+  <button class="account-trigger" type="button" data-account-open aria-haspopup="dialog" aria-label="Hesap aç" data-aria-tr="Hesap aç" data-aria-en="Open account panel">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.8 20c.5-4 3.1-6 7.2-6s6.7 2 7.2 6"></path></svg>
+    <span class="account-label"><span class="lang-tr">Hesap</span><span class="lang-en">Account</span></span>
+  </button>
+  <dialog class="account-dialog" data-account-dialog aria-labelledby="account-title">
+    <div class="account-card">
+      <button class="account-close" type="button" data-account-close aria-label="Kapat" data-aria-tr="Kapat" data-aria-en="Close">×</button>
+      <p class="account-eyebrow"><span class="lang-tr">SIX REALMS · TOPLULUK</span><span class="lang-en">SIX REALMS · COMMUNITY</span></p>
+      <h2 id="account-title"><span class="lang-tr">Topluluğa katıl</span><span class="lang-en">Join the community</span></h2>
+      <p class="account-intro"><span class="lang-tr">Çizimlerini ve Altı Diyar için ürettiklerini paylaş. Ziyaretçiler siteyi hesap açmadan kullanabilir.</span><span class="lang-en">Share your art and creations for the Six Realms. You can browse the site without an account.</span></p>
+      <div class="account-tabs" data-account-tabs role="tablist" aria-label="Hesap işlemi" data-aria-tr="Hesap işlemi" data-aria-en="Account action">
+        <button type="button" role="tab" aria-selected="true" data-account-mode="signup"><span class="lang-tr">Kaydol</span><span class="lang-en">Sign up</span></button>
+        <button type="button" role="tab" aria-selected="false" data-account-mode="signin"><span class="lang-tr">Giriş yap</span><span class="lang-en">Sign in</span></button>
+      </div>
+      <p class="account-status" data-account-status role="status" aria-live="polite" hidden></p>
+      <div class="account-forms" data-account-forms>
+        <form data-signup-form>
+          <label><span class="lang-tr">Kullanıcı adı</span><span class="lang-en">Username</span><input name="username" type="text" minlength="3" maxlength="24" autocomplete="nickname" required /></label>
+          <label><span class="lang-tr">E-posta</span><span class="lang-en">Email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label><span class="lang-tr">Şifre</span><span class="lang-en">Password</span><input name="password" type="password" minlength="8" autocomplete="new-password" required /></label>
+          <p class="account-hint"><span class="lang-tr">Giriş için kaydolurken kullandığın e-posta gerekir.</span><span class="lang-en">Use your sign-up email to sign in.</span></p>
+          <button class="account-submit" type="submit"><span class="lang-tr">Hesap oluştur</span><span class="lang-en">Create account</span></button>
+        </form>
+        <form data-signin-form hidden>
+          <label><span class="lang-tr">E-posta</span><span class="lang-en">Email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label><span class="lang-tr">Şifre</span><span class="lang-en">Password</span><input name="password" type="password" autocomplete="current-password" required /></label>
+          <p class="account-hint"><span class="lang-tr">Kullanıcı adın herkese açık profil adın olur; giriş e-posta ile yapılır.</span><span class="lang-en">Your username is your public profile name; sign in with email.</span></p>
+          <button class="account-submit" type="submit"><span class="lang-tr">Giriş yap</span><span class="lang-en">Sign in</span></button>
+        </form>
+      </div>
+      <div class="account-signed-in" data-account-signed-in hidden>
+        <p><span class="lang-tr">Oturum açık:</span><span class="lang-en">Signed in as:</span> <strong data-account-username></strong></p>
+        <a class="account-community-cta" href={`${base}/community/`}><span class="lang-tr">Topluluğa git</span><span class="lang-en">Go to community</span></a>
+        <button class="account-signout" type="button" data-account-signout><span class="lang-tr">Çıkış yap</span><span class="lang-en">Sign out</span></button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import { supabase } from '../lib/supabase';
+
+  const widget = document.querySelector('[data-account-widget]');
+  const dialog = widget?.querySelector('[data-account-dialog]');
+  if (widget && dialog) {
+    const client = supabase;
+    const status = widget.querySelector('[data-account-status]');
+    const forms = widget.querySelector('[data-account-forms]');
+    const signedInPanel = widget.querySelector('[data-account-signed-in]');
+    const usernameDisplay = widget.querySelector('[data-account-username]');
+    const accountLabel = widget.querySelector('.account-label');
+    const communityLink = widget.querySelector('[data-community-link]');
+    const modeTabs = [...widget.querySelectorAll('[data-account-mode]')];
+    const signUpForm = widget.querySelector('[data-signup-form]');
+    const signInForm = widget.querySelector('[data-signin-form]');
+    const setStatus = (message, kind = 'info') => {
+      status.textContent = message;
+      status.dataset.kind = kind;
+      status.hidden = !message;
+    };
+    const english = () => document.documentElement.dataset.siteLanguage === 'en';
+    const translated = (tr, en) => english() ? en : tr;
+    const setMode = (mode) => {
+      modeTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.accountMode === mode)));
+      signUpForm.hidden = mode !== 'signup';
+      signInForm.hidden = mode !== 'signin';
+      setStatus('');
+    };
+    const setSession = (session) => {
+      const user = session?.user;
+      const username = user?.user_metadata?.username || user?.email?.split('@')[0] || '';
+      communityLink.hidden = !user;
+      forms.hidden = Boolean(user);
+      signedInPanel.hidden = !user;
+      usernameDisplay.textContent = username;
+      if (accountLabel) accountLabel.textContent = user ? username : translated('Hesap', 'Account');
+      const trigger = widget.querySelector('[data-account-open]');
+      trigger.setAttribute('aria-label', user ? translated(`Hesap: ${username}`, `Account: ${username}`) : translated('Hesap aç', 'Open account panel'));
+    };
+
+    widget.querySelectorAll('[data-account-open]').forEach((button) => button.addEventListener('click', () => {
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    }));
+    widget.querySelector('[data-account-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+    modeTabs.forEach((tab) => tab.addEventListener('click', () => setMode(tab.dataset.accountMode)));
+
+    if (!client) {
+      const notConfigured = translated('Kayıt ve topluluk paylaşımı henüz bağlanmadı. Siteyi misafir olarak kullanabilirsin.', 'Sign-up and community sharing are not connected yet. You can continue browsing as a guest.');
+      setStatus(notConfigured, 'warning');
+      widget.querySelectorAll('.account-submit').forEach((button) => { button.disabled = true; });
+      setSession(null);
+    } else {
+      client.auth.getSession().then(({ data }) => setSession(data.session));
+      client.auth.onAuthStateChange((_event, session) => setSession(session));
+
+      signUpForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(signUpForm);
+        const username = String(formData.get('username') ?? '').trim();
+        const email = String(formData.get('email') ?? '').trim();
+        const password = String(formData.get('password') ?? '');
+        const submit = signUpForm.querySelector('[type="submit"]');
+        submit.disabled = true;
+        setStatus(translated('Hesap oluşturuluyor…', 'Creating account…'));
+        const { data, error } = await client.auth.signUp({ email, password, options: { data: { username } } });
+        submit.disabled = false;
+        if (error) {
+          console.error(error);
+          setStatus(error.code === '23505'
+            ? translated('Bu kullanıcı adı kullanılıyor; başka bir ad dene.', 'That username is already taken; try another.')
+            : translated('Kayıt tamamlanamadı. E-posta ve şifreyi kontrol edip tekrar dene.', 'Could not create the account. Check your email and password, then try again.'), 'error');
+          return;
+        }
+        if (data.session) {
+          setSession(data.session);
+          setStatus(translated('Hesabın hazır. Topluluk bağlantısı artık üst çubukta.', 'Your account is ready. The community link is now in the top bar.'), 'success');
+        } else {
+          setMode('signin');
+          setStatus(translated('Doğrulama e-postasını kontrol et; e-postanı doğruladıktan sonra giriş yap.', 'Check your verification email, then sign in after confirming your address.'), 'success');
+        }
+      });
+
+      signInForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(signInForm);
+        const email = String(formData.get('email') ?? '').trim();
+        const password = String(formData.get('password') ?? '');
+        const submit = signInForm.querySelector('[type="submit"]');
+        submit.disabled = true;
+        setStatus(translated('Giriş yapılıyor…', 'Signing in…'));
+        const { data, error } = await client.auth.signInWithPassword({ email, password });
+        submit.disabled = false;
+        if (error) {
+          console.error(error);
+          setStatus(translated('Giriş başarısız. E-posta veya şifreyi kontrol et.', 'Sign-in failed. Check your email and password.'), 'error');
+          return;
+        }
+        setSession(data.session);
+        setStatus(translated('Giriş başarılı.', 'Signed in successfully.'), 'success');
+      });
+
+      widget.querySelector('[data-account-signout]').addEventListener('click', async () => {
+        const { error } = await client.auth.signOut();
+        if (error) setStatus(translated('Çıkış yapılamadı; tekrar dene.', 'Could not sign out; please try again.'), 'error');
+        else setStatus(translated('Oturum kapatıldı.', 'You are signed out.'), 'success');
+      });
+    }
+
+    document.querySelectorAll('[data-aria-tr][data-aria-en]').forEach((element) => {
+      element.setAttribute('aria-label', element.dataset[english() ? 'ariaEn' : 'ariaTr']);
+    });
+  }
+</script>
+
+<style>
+  .account-widget { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; gap: 14px; }
+  .account-trigger { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; gap: 8px; padding: 5px 9px; border: 1px solid #77716c; color: #fff; background: transparent; font: 600 .66rem "Cinzel", Georgia, serif; cursor: pointer; }
+  .account-trigger:hover, .account-trigger:focus-visible { border-color: #e2b5b6; background: rgb(255 255 255 / 8%); }
+  .account-trigger svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+  .community-member-link { color: #f0dcda; font: 600 .66rem "Cinzel", Georgia, serif; text-decoration: none; }
+  .community-member-link:hover, .community-member-link:focus-visible { color: #fff; text-decoration: underline; text-decoration-color: #d74b54; text-underline-offset: 5px; }
+  .community-member-link[hidden] { display: none !important; }
+  .account-dialog { width: min(100% - 28px, 440px); max-height: min(92svh, 720px); padding: 0; overflow: auto; border: 1px solid #d8d2cc; color: #292522; background: #f8f7f5; box-shadow: 0 24px 90px rgb(0 0 0 / 32%); }
+  .account-dialog::backdrop { background: rgb(11 10 10 / 68%); backdrop-filter: blur(3px); }
+  .account-card { position: relative; padding: 32px clamp(22px, 6vw, 38px) 34px; }
+  .account-close { position: absolute; top: 12px; right: 14px; width: 32px; height: 32px; border: 1px solid #d7d1cb; color: #4c4540; background: transparent; font-size: 1.25rem; cursor: pointer; }
+  .account-eyebrow { margin: 0 0 10px; color: #a92730; font: 600 .61rem "Cinzel", Georgia, serif; letter-spacing: .15em; }
+  .account-card h2 { margin: 0; color: #1b1918; font: 600 clamp(1.45rem, 7vw, 2rem)/1.15 "Cinzel", Georgia, serif; }
+  .account-intro { margin: 12px 0 20px; color: #6b645e; font: .9rem/1.55 Georgia, "Times New Roman", serif; }
+  .account-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 17px; border-bottom: 1px solid #ddd7d1; }
+  .account-tabs button { padding: 10px; border: 0; border-bottom: 2px solid transparent; color: #766e67; background: transparent; font: 600 .67rem "Cinzel", Georgia, serif; cursor: pointer; }
+  .account-tabs button[aria-selected="true"] { border-bottom-color: #a92730; color: #8f222a; }
+  .account-forms form { display: grid; gap: 12px; }
+  .account-forms form[hidden], .account-signed-in[hidden] { display: none !important; }
+  .account-forms label { display: grid; gap: 6px; color: #453e39; font: 600 .65rem "Cinzel", Georgia, serif; }
+  .account-forms input { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #d7d1cb; border-radius: 0; outline: none; color: #211f1d; background: #fff; font: .92rem Georgia, "Times New Roman", serif; }
+  .account-forms input:focus { border-color: #a92730; box-shadow: 0 0 0 2px rgb(169 39 48 / 12%); }
+  .account-hint { margin: -3px 0 0; color: #7a726c; font: .73rem/1.45 Georgia, "Times New Roman", serif; }
+  .account-submit, .account-community-cta { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; padding: 10px 15px; border: 1px solid #a92730; color: #fff; background: #a92730; font: 600 .67rem "Cinzel", Georgia, serif; text-decoration: none; cursor: pointer; }
+  .account-submit:hover, .account-community-cta:hover { background: #851f26; }
+  .account-submit:disabled { opacity: .56; cursor: not-allowed; }
+  .account-status { margin: 14px 0; padding: 10px 12px; border-left: 3px solid #82766a; color: #51483f; background: #eeeae5; font: .78rem/1.5 Georgia, "Times New Roman", serif; }
+  .account-status[data-kind="error"], .account-status[data-kind="warning"] { border-left-color: #a92730; color: #7d252b; }
+  .account-status[data-kind="success"] { border-left-color: #3b7454; color: #27523b; }
+  .account-signed-in p { margin: 12px 0 16px; color: #59514a; font: .9rem/1.5 Georgia, "Times New Roman", serif; }
+  .account-community-cta { width: 100%; }
+  .account-signout { display: block; margin: 14px auto 0; padding: 7px 12px; border: 0; color: #7d252b; background: transparent; font: 600 .65rem "Cinzel", Georgia, serif; cursor: pointer; }
+  @media (max-width: 700px) {
+    .account-widget { gap: 8px; }
+    .account-trigger { min-height: 32px; padding: 4px 7px; }
+    .community-member-link { font-size: .6rem; }
+  }
+  @media (max-width: 420px) {
+    .account-label { display: none; }
+    .account-trigger svg { width: 17px; height: 17px; }
+    .account-dialog { width: calc(100% - 20px); }
+  }
+</style>

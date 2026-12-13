@@ -4,7 +4,7 @@ A bilingual rulebook site built with Astro. The interface defaults to Turkish, w
 
 Live site: <https://serhatbirben-oss.github.io/Six-Realms/>
 
-The homepage features the supplied *Elf Ranger* illustration, credited in the image to Fennor Gaelwen / Reddit / r/DnD. Typography uses the locally hosted Cinzel display font; its SIL Open Font License is included under `public/fonts/`.
+The homepage features the supplied *Elf Ranger* illustration, credited in the image to Fennor Gaelwen / Reddit / r/DnD. Typography uses the locally hosted Cinzel display font; its SIL Open Font License is included under `public/fonts/`. To activate account registration and the public art-sharing community, follow `supabase/SETUP.md`.
 
 ## Structure
 

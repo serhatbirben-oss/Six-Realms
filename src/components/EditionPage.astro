@@ -1,4 +1,6 @@
 ---
+import AccountPanel from './AccountPanel.astro';
+
 const { lang } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const editions = {
@@ -41,6 +43,7 @@ const coverUrl = `${base}/covers/rulebook_${lang}.jpg`;
           <a class="back dice-link" href={`${base}/dice/`}><span class="lang-tr">Zarlar</span><span class="lang-en">Dice</span></a>
           <a class="back" href={`${base}/`}><span class="lang-tr">← Ana sayfaya dön</span><span class="lang-en">← Back to home</span></a>
           <button class="language-toggle" type="button" data-site-language-toggle aria-label="Switch site language to English">English</button>
+          <AccountPanel />
         </div>
       </div>
     </header>
