@@ -4,7 +4,7 @@ A bilingual rulebook site built with Astro. The interface defaults to Turkish, w
 
 Live site: <https://serhatbirben-oss.github.io/Six-Realms/>
 
-Homepage engraving: *Knights 1527 woodcut*, unknown author, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Knights_1527_woodcut.jpg), marked public domain.
+Homepage illustration: Fennor Gaelwen, *Elf Ranger*, credited in the supplied image to Reddit / r/DnD.
 
 ## Structure
 
