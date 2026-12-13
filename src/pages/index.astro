@@ -29,21 +29,22 @@ const editions = [
     <meta name="theme-color" content="#141414" />
     <meta name="description" data-description-tr="Six Realms resmî kural kitaplarını Türkçe veya İngilizce PDF olarak okuyun." data-description-en="Choose English or Turkish and discover the Six Realms tabletop role-playing game rulebooks." content="Six Realms resmî kural kitaplarını Türkçe veya İngilizce PDF olarak okuyun." />
     <link rel="icon" href="/Six-Realms/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href={`${base}/fonts/site-fonts.css`} />
     <title data-title-tr="Six Realms — Resmî Kural Kitapları" data-title-en="Six Realms — Official Rulebooks">Six Realms — Resmî Kural Kitapları</title>
     <script is:inline src="/Six-Realms/language-preference.js"></script>
     <style>
-      :root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #222; background: #f1f0ee; font-synthesis: none; scroll-behavior: smooth; }
+      :root { font-family: Georgia, "Times New Roman", serif; color: #222; background: #f1f0ee; font-synthesis: none; scroll-behavior: smooth; }
       * { box-sizing: border-box; }
       body { min-height: 100vh; margin: 0; background: #f1f0ee; }
       .shell { width: min(100% - 48px, 1160px); margin: 0 auto; }
       .masthead { position: sticky; z-index: 10; top: 0; height: 76px; color: #fff; background: #151515; border-bottom: 4px solid #a92730; }
       .topbar { display: flex; height: 100%; align-items: center; justify-content: space-between; gap: 24px; }
-      .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 12px; color: #fff; font-size: .88rem; font-weight: 800; letter-spacing: .18em; text-decoration: none; }
+      .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 12px; color: #fff; font-family: "UnifrakturMaguntia", Georgia, serif; font-size: 1.18rem; font-weight: 400; letter-spacing: .04em; text-decoration: none; }
       .mark { width: 13px; height: 13px; transform: rotate(45deg); border: 1px solid #d8a2a2; background: #a92730; }
       .main-nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 38px); }
-      .main-nav a { color: #e3dfdc; font-size: .82rem; text-decoration: none; transition: color .15s ease; }
+      .main-nav a { color: #e3dfdc; font-family: "Cinzel", Georgia, serif; font-size: .76rem; font-weight: 600; text-decoration: none; transition: color .15s ease; }
       .main-nav a:hover, .main-nav a:focus-visible { color: #fff; text-decoration: underline; text-decoration-color: #d74b54; text-underline-offset: 6px; }
-      .language-toggle { min-height: 36px; padding: 7px 12px; border: 1px solid #77716c; border-radius: 2px; color: #fff; background: transparent; font: inherit; font-size: .76rem; font-weight: 700; cursor: pointer; }
+      .language-toggle { min-height: 36px; padding: 7px 12px; border: 1px solid #77716c; border-radius: 2px; color: #fff; background: transparent; font: 600 .72rem "Cinzel", Georgia, serif; cursor: pointer; }
       .language-toggle:hover, .language-toggle:focus-visible { border-color: #e2b5b6; background: rgb(255 255 255 / 8%); }
       html[data-site-language='tr'] .lang-en, html[data-site-language='en'] .lang-tr { display: none !important; }
       .hero-band { background: #fff; }
@@ -53,29 +54,29 @@ const editions = [
       .art-credit { margin-top: 9px; color: #8a837d; font-size: .68rem; text-align: center; }
       .art-credit a { color: #77645f; text-decoration: underline; text-underline-offset: 2px; }
       .hero-copy { max-width: 650px; }
-      .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; color: #9f242c; font-size: .72rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+      .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; color: #9f242c; font-family: "Cinzel", Georgia, serif; font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
       .eyebrow::before { width: 30px; height: 2px; flex: 0 0 auto; background: #a92730; content: ""; }
-      h1 { max-width: 650px; margin: 0; color: #181716; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.2rem, 6vw, 5.6rem); font-weight: 500; letter-spacing: -.055em; line-height: .99; }
+      h1 { max-width: 650px; margin: 0; color: #181716; font-family: "Cinzel", Georgia, serif; font-size: clamp(2.8rem, 5.6vw, 5.1rem); font-weight: 600; letter-spacing: -.055em; line-height: 1.04; }
       .intro { max-width: 550px; margin: 23px 0 0; color: #55504c; font-size: 1.04rem; line-height: 1.75; }
-      .edition-prompt { margin: 28px 0 13px; color: #5e5852; font-size: .76rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+      .edition-prompt { margin: 28px 0 13px; color: #5e5852; font-family: "Cinzel", Georgia, serif; font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
       .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-      .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 20px; border: 1px solid #c9c4bf; border-radius: 2px; color: #292522; background: #fff; font-size: .86rem; font-weight: 700; text-decoration: none; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+      .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 20px; border: 1px solid #c9c4bf; border-radius: 2px; color: #292522; background: #fff; font-family: "Cinzel", Georgia, serif; font-size: .78rem; font-weight: 600; text-decoration: none; transition: background .15s ease, border-color .15s ease, color .15s ease; }
       .button:hover, .button:focus-visible { border-color: #a92730; color: #a92730; }
       .button-primary { border-color: #a92730; color: #fff; background: #a92730; }
       .button-primary:hover, .button-primary:focus-visible { border-color: #851f26; color: #fff; background: #851f26; }
-      .scroll-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 24px; color: #7d252b; font-size: .84rem; font-weight: 700; text-decoration: none; }
+      .scroll-link { display: inline-flex; align-items: center; gap: 9px; margin-top: 24px; color: #7d252b; font-family: "Cinzel", Georgia, serif; font-size: .75rem; font-weight: 600; text-decoration: none; }
       .scroll-link:hover { text-decoration: underline; text-underline-offset: 4px; }
       .rulebooks-section { padding: 78px 0 86px; background: #fff; scroll-margin-top: 76px; }
       .section-heading { max-width: 720px; margin: 0 auto 40px; text-align: center; }
       .section-heading .eyebrow { justify-content: center; }
-      .section-heading h2, .community h2 { margin: 0; color: #181716; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 4.2vw, 3.7rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.05; }
+      .section-heading h2, .community h2 { margin: 0; color: #181716; font-family: "Cinzel", Georgia, serif; font-size: clamp(2rem, 3.9vw, 3.25rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.12; }
       .section-heading > p:last-child { max-width: 620px; margin: 14px auto 0; color: #69635e; font-size: .95rem; line-height: 1.7; }
       .edition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
       .edition-card { display: grid; grid-template-columns: minmax(125px, 170px) minmax(0, 1fr); align-items: center; gap: 22px; min-width: 0; padding: 22px; border: 1px solid #e5e1dd; background: #fbfaf9; }
       .edition-cover { display: block; padding: 8px; background: #fff; box-shadow: 0 8px 22px rgb(32 27 22 / 12%); }
       .edition-cover img { display: block; width: 100%; height: auto; }
-      .edition-label { margin: 0 0 10px; color: #a92730; font-size: .68rem; font-weight: 800; letter-spacing: .15em; }
-      .edition-card h3 { margin: 0; color: #211f1d; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.35rem, 2.3vw, 1.8rem); font-weight: 600; line-height: 1.12; }
+      .edition-label { margin: 0 0 10px; color: #a92730; font-family: "Cinzel", Georgia, serif; font-size: .62rem; font-weight: 600; letter-spacing: .13em; }
+      .edition-card h3 { margin: 0; color: #211f1d; font-family: "Cinzel", Georgia, serif; font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 600; line-height: 1.18; }
       .edition-description { margin: 12px 0 18px; color: #706963; font-size: .82rem; line-height: 1.55; }
       .edition-actions { display: flex; flex-wrap: wrap; gap: 8px; }
       .edition-actions .button { min-height: 40px; padding: 9px 12px; font-size: .74rem; }
@@ -88,7 +89,7 @@ const editions = [
       .community-note { display: block; margin-top: 7px; color: #77716c; font-size: .68rem; text-align: center; }
       .extra-reading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 28px; padding: 18px 22px; border: 1px solid #e5e1dd; border-left: 4px solid #a92730; background: #fbfaf9; }
       .extra-reading-label { margin: 0 0 5px; color: #a92730; font-size: .64rem; font-weight: 800; letter-spacing: .15em; }
-      .extra-reading h3 { margin: 0; color: #211f1d; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; font-weight: 600; }
+      .extra-reading h3 { margin: 0; color: #211f1d; font-family: "Cinzel", Georgia, serif; font-size: 1.25rem; font-weight: 600; }
       .extra-reading-description { margin: 5px 0 0; color: #706963; font-size: .8rem; line-height: 1.5; }
       .extra-reading-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 8px; }
       .extra-reading-actions .button { min-height: 40px; padding: 9px 12px; font-size: .74rem; }
@@ -102,16 +103,16 @@ const editions = [
         .shell { width: min(100% - 36px, 560px); }
         .masthead { height: 68px; }
         .topbar { gap: 12px; }
-        .brand { font-size: .76rem; }
+        .brand { font-size: 1rem; }
         .main-nav { gap: 9px; }
-        .main-nav a { font-size: .66rem; }
+        .main-nav a { font-size: .64rem; }
         .language-toggle { min-height: 32px; padding: 6px 8px; font-size: .68rem; }
         .hero { min-height: auto; grid-template-columns: 1fr; gap: 22px; padding: 28px 0 54px; }
         .hero-art { min-height: 0; }
         .hero-art img { width: min(78%, 290px); max-height: 350px; }
         .hero-copy { margin-inline: auto; text-align: center; }
         .hero-copy .eyebrow { justify-content: center; }
-        h1 { margin-inline: auto; font-size: clamp(3rem, 11vw, 4.8rem); }
+        h1 { margin-inline: auto; font-size: clamp(2.55rem, 9.6vw, 4rem); }
         .intro { margin-inline: auto; }
         .hero-actions { justify-content: center; }
         .scroll-link { justify-content: center; }
@@ -134,7 +135,7 @@ const editions = [
         .community { padding: 23px; }
         .footer-inner { flex-direction: column; gap: 7px; }
       }
-      @media (max-width: 360px) { .topbar { gap: 7px; } .brand { gap: 7px; font-size: .68rem; } .mark { width: 10px; height: 10px; } .main-nav { gap: 4px; } .main-nav a { font-size: .59rem; } .language-toggle { min-height: 30px; padding: 4px 5px; font-size: .6rem; } }
+      @media (max-width: 360px) { .topbar { gap: 7px; } .brand { gap: 7px; font-size: .88rem; } .mark { width: 10px; height: 10px; } .main-nav { gap: 4px; } .main-nav a { font-size: .59rem; } .main-nav a[href="#community"] { display: none; } .language-toggle { min-height: 30px; padding: 4px 5px; font-size: .6rem; } }
       @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     </style>
   </head>
