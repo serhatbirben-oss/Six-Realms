@@ -1,9 +1,9 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "published": "December 2026",
-  "updated": "2026-12-13",
+  "updated": "2026-12-12",
   "source_hashes": {
-    "en": "f04fe3741ec983f04decc1abe0cbdeedb7c016d4595d95cd9da9efef2a14308a",
-    "tr": "f80c2b91894a8950d960bdfbd1ff2515c56641a82dd30454617e9ad058deb98b"
+    "en": "fea6ac2b7cf83a550b576a38126cbca3f6fb87a437255cbd33d7d838d8598110",
+    "tr": "c480ca1838fb6c791d92eb93419d3b564655a7dcfdf01cb146773c8e6c30d90e"
   }
 }
