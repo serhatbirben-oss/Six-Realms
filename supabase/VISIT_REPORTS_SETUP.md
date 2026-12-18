@@ -8,7 +8,7 @@ Supabase Dashboard → SQL Editor'de `migrations/20261212_site_visit_email_repor
 
 ## 2. E-posta göndericisini hazırla
 
-Resend hesabında bir API anahtarı oluştur ve gönderici olarak kullanacağın adresin alan adını doğrula. GitHub Pages alan adı yerine sahip olduğun/doğrulayabildiğin bir gönderici adresi kullanmalısın. API anahtarını Git'e, site koduna veya sohbete koyma.
+Resend hesabında bir API anahtarı oluştur. İlk deneme için gönderici olarak `Six Realms <onboarding@resend.dev>` kullanılabilir; Resend'in test göndericisi yalnızca Resend hesabında doğrulanmış alıcıya mail atabilir. Üretimde daha sonra sahip olduğun bir alan adını Resend'de doğrulayıp ona ait gönderici adresine geç. API anahtarını Git'e, site koduna veya sohbete koyma.
 
 ## 3. Edge Function'ları dağıt
 
@@ -26,7 +26,7 @@ Proje referansı, Supabase proje URL'sindeki `<proje-referansı>.supabase.co` b�
 Fonksiyonların gizli ayarlarını Supabase CLI ile gir. `<...>` değerlerini kendi Resend/Supabase ayarlarınla değiştir; gizli değerleri sohbete gönderme:
 
 ```sh
-supabase secrets set RESEND_API_KEY=<Resend-API-anahtarı> RESEND_FROM_EMAIL='Six Realms <bildirim@dogrulanmis-alan-adin>' VISIT_REPORT_EMAIL=<rapor-alacak-adres> VISIT_CRON_SECRET=<uzun-rastgele-gizli-deger>
+supabase secrets set RESEND_API_KEY=<Resend-API-anahtarı> RESEND_FROM_EMAIL='Six Realms <onboarding@resend.dev>' VISIT_REPORT_EMAIL=<rapor-alacak-adres> VISIT_CRON_SECRET=<uzun-rastgele-gizli-deger>
 ```
 
 `VISIT_REPORT_EMAIL` gizli ayarına, sohbette belirttiğin alıcı adresini gir; adresi Git'e ekleme.
