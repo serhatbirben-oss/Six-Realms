@@ -1,0 +1,5 @@
+[functions.record-page-view]
+verify_jwt = false
+
+[functions.send-visit-digest]
+verify_jwt = false

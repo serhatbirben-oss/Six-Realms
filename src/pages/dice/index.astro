@@ -1,5 +1,6 @@
 ---
 import AccountPanel from '../../components/AccountPanel.astro';
+import VisitTracker from '../../components/VisitTracker.astro';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -156,6 +157,7 @@ const base = import.meta.env.BASE_URL;
         update();
       })();
     </script>
+    <VisitTracker />
   </body>
 </html>
 

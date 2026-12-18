@@ -1,5 +1,6 @@
 ---
 import AccountPanel from './AccountPanel.astro';
+import VisitTracker from './VisitTracker.astro';
 
 const { lang } = Astro.props;
 const base = import.meta.env.BASE_URL;
@@ -62,6 +63,7 @@ const coverUrl = `${base}/covers/rulebook_${lang}.jpg`;
         </a>
       </section>
     </main>
+    <VisitTracker />
   </body>
 </html>
 

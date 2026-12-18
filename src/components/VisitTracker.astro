@@ -1,0 +1,38 @@
+---
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL?.trim() ?? '';
+const anonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY?.trim() ?? '';
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<script define:vars={{ supabaseUrl, anonKey, basePath }}>
+  (() => {
+    if (!supabaseUrl || !anonKey) return;
+
+    const path = window.location.pathname.startsWith(basePath)
+      ? window.location.pathname.slice(basePath.length) || '/'
+      : window.location.pathname;
+    const allowedPages = new Set(['/', '/credits/', '/dice/', '/community/', '/en/', '/tr/']);
+    if (!allowedPages.has(path)) return;
+
+    const language = document.documentElement.dataset.siteLanguage === 'en' ? 'en' : 'tr';
+    const visitKey = `six-realms-visit:${path}`;
+    try {
+      if (window.sessionStorage.getItem(visitKey)) return;
+      window.sessionStorage.setItem(visitKey, '1');
+    } catch {
+      // Continue without session de-duplication when storage is unavailable.
+    }
+
+    fetch(`${supabaseUrl.replace(/\/$/, '')}/functions/v1/record-page-view`, {
+      method: 'POST',
+      mode: 'cors',
+      keepalive: true,
+      headers: {
+        apikey: anonKey,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ path, language }),
+    }).catch(() => {
+      // Analytics must never interfere with browsing.
+    });
+  })();
+</script>

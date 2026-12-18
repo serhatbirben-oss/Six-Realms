@@ -1,4 +1,6 @@
 ---
+import VisitTracker from '../../components/VisitTracker.astro';
+
 const base = import.meta.env.BASE_URL;
 const supporters = [
   'Ertuğrul Birben',
@@ -71,6 +73,7 @@ const supporters = [
         });
       })();
     </script>
+    <VisitTracker />
   </body>
 </html>
 

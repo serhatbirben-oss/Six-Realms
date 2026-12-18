@@ -16,3 +16,7 @@ Site GitHub Pages'te statik yayımlanır. Kayıt ve ortak paylaşım akışını
 Hesap oluşturmadan site ve gönderiler okunabilir. Kayıtlı oturum açılınca üst çubuktaki **Topluluk** bağlantısı görünür ve görsel gönderme alanı açılır. Gönderiler anında herkese açık olur; kullanıcı yalnızca kendi gönderisini silebilir.
 
 İlk kurulum tamamlanana kadar kayıt penceresi bağlantının kurulmadığını bildirir; site misafir olarak kullanılmaya devam eder. Public/anon key tarayıcıya gönderilmek üzere tasarlanmıştır; `service_role` anahtarını hiçbir zaman GitHub Pages'e veya istemci koduna koyma.
+
+## Günlük e-posta özeti
+
+Yönetici paneli olmadan anonim günlük sayfa görüntüleme özetini e-posta ile almak için [ziyaret raporu kurulum adımlarını](VISIT_REPORTS_SETUP.md) izle. Bu özellik ayrı bir veritabanı migration'ı, iki Edge Function, Resend gönderici ayarı ve günlük Supabase Cron işi gerektirir.
