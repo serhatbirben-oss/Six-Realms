@@ -56,6 +56,21 @@ const supporters = [
         </div>
       </div>
     </main>
+    <script is:inline>
+      (() => {
+        const roll = document.querySelector('.credits-roll');
+        if (!roll || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        roll.addEventListener('animationend', (event) => {
+          if (event.target !== roll) return;
+          window.setTimeout(() => {
+            roll.style.animation = 'none';
+            void roll.offsetWidth;
+            roll.style.animation = '';
+          }, 7000);
+        });
+      })();
+    </script>
   </body>
 </html>
 
@@ -73,7 +88,7 @@ const supporters = [
   .back { color: #c8c2bd; font-family: "Cinzel", Georgia, serif; font-size: .7rem; text-decoration: none; }
   .back:hover, .back:focus-visible { color: white; }
   .stage { position: relative; height: calc(100svh - 70px); overflow: hidden; text-align: center; }
-  .credits-roll { position: absolute; top: 0; left: 50%; width: min(90%, 760px); padding: 0 0 10vh; animation: credits-crawl 83s linear infinite; }
+  .credits-roll { position: absolute; top: 0; left: 50%; width: min(90%, 760px); padding: 0 0 10vh; animation: credits-crawl 76s linear forwards; }
   .overline { margin: 0 0 24px; color: #d9a1a2; font-family: "Cinzel", Georgia, serif; font-size: .68rem; font-weight: 600; letter-spacing: .2em; line-height: 1.7; }
   h1 { margin: 0; color: #fff; font-family: "Cinzel", Georgia, serif; font-size: clamp(2rem, 4.6vw, 3.8rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.12; }
   .role { margin: 0 0 15px; color: #d9a1a2; font-family: "Cinzel", Georgia, serif; font-size: .66rem; font-weight: 600; letter-spacing: .16em; }
@@ -86,12 +101,8 @@ const supporters = [
   .fade-top { top: 0; background: linear-gradient(#101112 4%, transparent); }
   .fade-bottom { bottom: 0; background: linear-gradient(transparent, #101112 96%); }
   @keyframes credits-crawl {
-    0% { transform: translate(-50%, 90vh); }
-    91.56627%, 100% { transform: translate(-50%, calc(-100% - 90vh)); }
-  }
-  @keyframes credits-crawl-mobile {
-    0% { transform: translate(-50%, 90vh); }
-    90.90909%, 100% { transform: translate(-50%, calc(-100% - 90vh)); }
+    from { transform: translate(-50%, 90vh); }
+    to { transform: translate(-50%, calc(-100% - 90vh)); }
   }
   @media (max-width: 520px) {
     .topbar { height: 62px; padding-inline: 16px; }
@@ -100,7 +111,7 @@ const supporters = [
     .back:not(.dice-link) { display: none; }
     .back { font-size: .73rem; }
     .stage { height: calc(100svh - 62px); }
-    .credits-roll { width: 92%; animation: credits-crawl-mobile 75s linear infinite; }
+    .credits-roll { width: 92%; animation-duration: 70s; }
     .role { max-width: 300px; margin-inline: auto; line-height: 1.7; }
     .separator { margin-block: 38px; }
     .names { gap: 20px; }
