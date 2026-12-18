@@ -22,7 +22,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
       // Continue without session de-duplication when storage is unavailable.
     }
 
-    fetch(`${supabaseUrl.replace(/\/$/, '')}/functions/v1/record-page-view`, {
+    fetch(`${supabaseUrl.replace(/\/$/, '')}/functions/v1/rapid-endpoint`, {
       method: 'POST',
       mode: 'cors',
       keepalive: true,
