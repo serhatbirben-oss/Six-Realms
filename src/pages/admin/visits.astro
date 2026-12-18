@@ -1,0 +1,192 @@
+---
+import { supabase, hasSupabaseConfig } from '../../lib/supabase';
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#101112" />
+    <title>Özel ziyaret özeti · Six Realms</title>
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="stylesheet" href={`${base}/fonts/site-fonts.css`} />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href={`${base}/`}><span class="mark" aria-hidden="true"></span>SIX REALMS</a>
+      <a class="back" href={`${base}/`}>← Ana sayfa</a>
+    </header>
+    <main class="shell">
+      <p class="eyebrow">ÖZEL YÖNETİCİ GÖRÜNÜMÜ</p>
+      <h1>Ziyaret özeti</h1>
+      <p class="intro">Son 30 günün anonim sayfa görüntülenmeleri. Bu ekran yalnızca <strong>serhatbirben@gmail.com</strong> hesabına açıktır.</p>
+
+      <section class="panel" aria-live="polite">
+        <p id="status" class="status">Bağlantı kontrol ediliyor…</p>
+        <div id="auth" hidden>
+          <form id="signin-form">
+            <label for="password">Supabase site hesabı şifren</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" minlength="8" required />
+            <button type="submit">Giriş yap</button>
+          </form>
+          <details>
+            <summary>Henüz site hesabım yok</summary>
+            <form id="signup-form">
+              <label for="new-password">Bu e-posta için yeni bir şifre oluştur</label>
+              <input id="new-password" name="password" type="password" autocomplete="new-password" minlength="8" required />
+              <button type="submit">Hesap oluştur</button>
+              <small>Şifreyi güvenli bir yerde sakla. E-posta doğrulaması istenirse gelen kutunu kontrol et.</small>
+            </form>
+          </details>
+        </div>
+        <div id="report" hidden>
+          <div class="summary"><span>Son 30 günde görüntülenme</span><strong id="total">0</strong></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tarih</th><th>Sayfa</th><th>Dil</th><th>Görüntülenme</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p id="empty" class="empty" hidden>Henüz ziyaret kaydı yok.</p>
+          <button id="refresh" class="secondary" type="button">Yenile</button>
+          <button id="signout" class="text-button" type="button">Çıkış yap</button>
+        </div>
+      </section>
+      <p class="privacy">IP adresi veya kişisel ziyaretçi bilgisi gösterilmez; yalnızca toplu sayımlar yer alır.</p>
+    </main>
+
+    <script define:vars={{ hasSupabaseConfig }}>
+      import { supabase } from '../../lib/supabase';
+
+      const status = document.querySelector('#status');
+      const authPanel = document.querySelector('#auth');
+      const reportPanel = document.querySelector('#report');
+      const rowsTarget = document.querySelector('#rows');
+      const totalTarget = document.querySelector('#total');
+      const emptyTarget = document.querySelector('#empty');
+      const ownerEmail = 'serhatbirben@gmail.com';
+
+      function showAuth(message = 'Yalnızca izin verilen hesap giriş yapabilir.') {
+        status.textContent = message;
+        authPanel.hidden = false;
+        reportPanel.hidden = true;
+      }
+
+      async function loadReport() {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session) return showAuth();
+        if (session.user.email?.toLowerCase() !== ownerEmail) {
+          await supabase.auth.signOut();
+          return showAuth('Bu panel yalnızca serhatbirben@gmail.com hesabına açıktır.');
+        }
+
+        status.textContent = 'Özet yükleniyor…';
+        authPanel.hidden = true;
+        reportPanel.hidden = false;
+        const { data, error } = await supabase.rpc('get_private_site_visit_summary');
+        if (error) {
+          console.error(error);
+          status.textContent = 'Özet yüklenemedi. Kurulum adımı tamamlanmamış olabilir.';
+          return;
+        }
+
+        const visits = data ?? [];
+        totalTarget.textContent = visits.reduce((sum, row) => sum + Number(row.page_views), 0).toLocaleString('tr-TR');
+        rowsTarget.replaceChildren(...visits.map((row) => {
+          const tr = document.createElement('tr');
+          const date = document.createElement('td');
+          const page = document.createElement('td');
+          const language = document.createElement('td');
+          const count = document.createElement('td');
+          date.textContent = new Date(`${row.visit_date}T12:00:00`).toLocaleDateString('tr-TR');
+          page.textContent = row.page_path;
+          language.textContent = row.site_language === 'tr' ? 'Türkçe' : 'English';
+          count.textContent = Number(row.page_views).toLocaleString('tr-TR');
+          tr.append(date, page, language, count);
+          return tr;
+        }));
+        emptyTarget.hidden = visits.length !== 0;
+        status.textContent = 'Güncel';
+      }
+
+      if (!hasSupabaseConfig || !supabase) {
+        status.textContent = 'Bağlantı henüz yayımlanmamış. Biraz sonra yeniden yükle.';
+      } else {
+        document.querySelector('#signin-form').addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const button = event.currentTarget.querySelector('button');
+          button.disabled = true;
+          status.textContent = 'Giriş yapılıyor…';
+          const password = new FormData(event.currentTarget).get('password');
+          const { error } = await supabase.auth.signInWithPassword({ email: ownerEmail, password });
+          button.disabled = false;
+          if (error) return showAuth('Giriş başarısız. Şifreyi veya e-posta doğrulamasını kontrol et.');
+          await loadReport();
+        });
+
+        document.querySelector('#signup-form').addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const button = event.currentTarget.querySelector('button');
+          button.disabled = true;
+          status.textContent = 'Hesap oluşturuluyor…';
+          const password = new FormData(event.currentTarget).get('password');
+          const { data, error } = await supabase.auth.signUp({
+            email: ownerEmail,
+            password,
+            options: { emailRedirectTo: window.location.href.split('#')[0] },
+          });
+          button.disabled = false;
+          if (error) return showAuth('Hesap oluşturulamadı. E-postayı veya şifreyi kontrol et.');
+          if (data.session) return loadReport();
+          showAuth('Doğrulama e-postasını açıp adresini doğrula; sonra bu sayfada giriş yap.');
+        });
+
+        document.querySelector('#refresh').addEventListener('click', loadReport);
+        document.querySelector('#signout').addEventListener('click', async () => {
+          await supabase.auth.signOut();
+          showAuth('Oturum kapatıldı.');
+        });
+        loadReport();
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(*) { box-sizing: border-box; }
+  :global(body) { min-height: 100vh; margin: 0; color: #f4f1ec; background: #101112; font-family: Georgia, "Times New Roman", serif; }
+  .topbar { display: flex; min-height: 68px; align-items: center; justify-content: space-between; padding: 0 max(22px, calc((100vw - 1040px) / 2)); border-bottom: 1px solid rgb(255 255 255 / 10%); background: #151515; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; color: #fff; font: 600 .8rem "Cinzel", Georgia, serif; letter-spacing: .13em; text-decoration: none; }
+  .mark { width: 12px; height: 12px; transform: rotate(45deg); border: 1px solid #e2b5b6; background: #a92730; }
+  .back { color: #c8c2bd; font: .72rem "Cinzel", Georgia, serif; text-decoration: none; }
+  .back:hover { color: #fff; }
+  .shell { width: min(100% - 32px, 960px); margin: 56px auto; }
+  .eyebrow { color: #d9a1a2; font: 600 .68rem "Cinzel", Georgia, serif; letter-spacing: .17em; }
+  h1 { margin: 10px 0; font: 600 clamp(2rem, 6vw, 3rem) "Cinzel", Georgia, serif; }
+  .intro, .privacy { color: #c8c2bd; line-height: 1.6; }
+  .panel { margin-top: 28px; padding: clamp(18px, 4vw, 32px); border: 1px solid #45413e; background: #171717; }
+  .status { min-height: 1.4em; color: #d9a1a2; }
+  form { display: grid; max-width: 440px; gap: 10px; margin: 18px 0; }
+  label { color: #d7d0c9; font: 600 .72rem "Cinzel", Georgia, serif; }
+  input { min-height: 44px; padding: 10px 12px; border: 1px solid #615a55; color: #fff; background: #101112; font: 1rem Georgia, serif; }
+  button { min-height: 42px; padding: 9px 15px; border: 1px solid #a92730; color: #fff; background: #a92730; font: 600 .7rem "Cinzel", Georgia, serif; cursor: pointer; }
+  button:hover { background: #851f26; }
+  button:disabled { opacity: .6; cursor: wait; }
+  details { margin-top: 24px; color: #d9a1a2; }
+  summary { cursor: pointer; }
+  small { color: #aaa19a; line-height: 1.5; }
+  .summary { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin: 22px 0; color: #d7d0c9; }
+  .summary strong { color: #fff; font: 600 clamp(2rem, 7vw, 3rem) "Cinzel", Georgia, serif; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th, td { padding: 11px 10px; border-bottom: 1px solid #3b3835; }
+  th { color: #d9a1a2; font: 600 .68rem "Cinzel", Georgia, serif; }
+  td { color: #f4f1ec; font-size: .9rem; }
+  .empty { color: #c8c2bd; }
+  .secondary { margin-top: 20px; border-color: #615a55; background: transparent; }
+  .text-button { margin-left: 10px; border-color: transparent; background: transparent; }
+  .privacy { margin-top: 18px; font-size: .82rem; }
+  @media (max-width: 560px) { .shell { margin: 34px auto; } th, td { padding: 8px 6px; font-size: .78rem; } }
+</style>

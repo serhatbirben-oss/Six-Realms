@@ -67,3 +67,5 @@ Bu zamanlayıcı UTC kullanır. İşin çalışıp çalışmadığını Supabase
 GitHub deposunda Actions secrets olarak `SUPABASE_URL` ve `SUPABASE_ANON_KEY` tanımlı olmalı (mevcut Supabase kurulumundaki public/anon değerleri). Bu secret'lar, sayfa açılışındaki ziyaret sayacını Edge Function'a yönlendirir; anon anahtarın public olması beklenir, service-role anahtarını burada kullanma. Sonra mevcut **Build and deploy rulebook** workflow'unu yeniden çalıştır.
 
 Supabase e-posta sağlayıcısı doğrulanmadan, cron kurulmadan ve site bu public ayarlarla yeniden yayımlanmadan e-postalar başlamaz. E-posta sağlayıcısı başarısız olursa ziyaret sayımı site gezinmesini etkilemez; gönderim hatası fonksiyon kayıtlarında görünür.
+
+İsteğe bağlı özel web görünümü için [ziyaret özeti paneli kurulumunu](PRIVATE_VISIT_DASHBOARD_SETUP.md) izle.
